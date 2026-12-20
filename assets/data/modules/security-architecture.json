@@ -1,0 +1,55 @@
+{
+  "id": "security-architecture",
+  "introduction": "The WEA-24 security programme organizes security requirements and defensive controls across language tooling, compilation, runtime, platform integration and operations. Approval of a design does not imply implementation or verification.",
+  "learningObjectives": [
+    "Describe the purpose and coverage of the WEA-24 security programme.",
+    "Explain how security architectures map threats, trust boundaries and controls.",
+    "Distinguish approved design from implemented, tested and independently verified controls."
+  ],
+  "prerequisites": "Basic understanding of language tooling, compiler and runtime boundaries is helpful.",
+  "studyFocus": "Treat WEA-24 as a connected security register, not a collection of unrelated features. Keep every architecture's scope and evidence traceable.",
+  "sections": [
+    {
+      "title": "WEA-24 purpose",
+      "body": "WEA-24 is the WARIL security architecture programme. Its purpose is to organize security controls across language tooling, compiler, intermediate representation, runtime, platform interfaces, hardware-facing boundaries and operational governance.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"WEA-24 purpose\", its relationship to Security Architecture (WEA-24), and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Coverage and register discipline",
+      "body": "The recorded register includes approved architecture work through at least WEA-24.47. Each architecture must be checked against the existing register before adding a new one; extend existing controls when possible and avoid duplicate domains.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Coverage and register discipline\", its relationship to Security Architecture (WEA-24), and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Compiler and IR integrity",
+      "body": "The WEA-24 programme includes a Secure Compiler, Intermediate Representation & Runtime Execution Integrity Architecture (WEA-24.45). This is an approved design, not proof of implementation or testing.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Compiler and IR integrity\", its relationship to Security Architecture (WEA-24), and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Secure hardware resource access",
+      "body": "The programme includes Secure Hardware Resource Access, DMA Protection & Device Interface Security (WEA-24.46) in the approved register. Its scope should be documented from the canonical proposal; do not invent implementation details.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Secure hardware resource access\", its relationship to Security Architecture (WEA-24), and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Further approved register entries",
+      "body": "WEA-24.47 is titled “Secure Hardware Resource Access, DMA Protection & Device Interface Security”. Its approved design scope includes IOMMU-backed restricted DMA mappings, device identity and authorization, driver integrity and isolation, MMIO/peripheral access protection, lifecycle revocation, resource quotas and audit, and fail-closed behavior on unsupported platforms. This is approved design only; implementation, testing and independent verification are not confirmed.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Further approved register entries\", its relationship to Security Architecture (WEA-24), and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Security lifecycle",
+      "body": "Security documentation should state threat assumptions, assets, trust boundaries, controls, failure behavior, verification evidence, operational ownership and residual risks where those are defined in the source architecture.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Security lifecycle\", its relationship to Security Architecture (WEA-24), and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Status and evidence",
+      "body": "Approved means the design was accepted. Implemented means code or infrastructure exists. Tested means evidence demonstrates expected behavior. Keep these states separate on every WEA-24 page.",
+      "anchor": "section-7",
+      "reviewQuestion": "Can you explain the purpose of \"Status and evidence\", its relationship to Security Architecture (WEA-24), and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
