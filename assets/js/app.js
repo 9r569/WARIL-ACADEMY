@@ -171,6 +171,34 @@
 
     fragment.append(breadcrumb, hero, intro, notice);
 
+    if (Array.isArray(item.learningObjectives) && item.learningObjectives.length) {
+      const objectives = document.createElement("section");
+      objectives.className = "learning-objectives";
+      const heading = document.createElement("h2");
+      heading.textContent = "What you will learn";
+      const list = document.createElement("ul");
+      item.learningObjectives.forEach(objective => {
+        const li = document.createElement("li");
+        li.textContent = objective;
+        list.append(li);
+      });
+      objectives.append(heading, list);
+      fragment.append(objectives);
+    }
+
+    const guide = document.createElement("section");
+    guide.className = "module-guide";
+    const prerequisite = document.createElement("p");
+    const prerequisiteLabel = document.createElement("strong");
+    prerequisiteLabel.textContent = "Prerequisites: ";
+    prerequisite.append(prerequisiteLabel, document.createTextNode(item.prerequisites || "No prerequisite specified."));
+    const focus = document.createElement("p");
+    const focusLabel = document.createElement("strong");
+    focusLabel.textContent = "Study focus: ";
+    focus.append(focusLabel, document.createTextNode(item.studyFocus || ""));
+    guide.append(prerequisite, focus);
+    fragment.append(guide);
+
     (item.sections || []).forEach((section, sectionIndex) => {
       const article = document.createElement("section");
       article.className = "module-section";
@@ -183,6 +211,15 @@
       p.textContent = section.body;
 
       article.append(h2, p);
+
+      if (section.reviewQuestion) {
+        const review = document.createElement("p");
+        review.className = "review-question";
+        const label = document.createElement("strong");
+        label.textContent = "Check your understanding: ";
+        review.append(label, document.createTextNode(section.reviewQuestion));
+        article.append(review);
+      }
       fragment.append(article);
     });
 
