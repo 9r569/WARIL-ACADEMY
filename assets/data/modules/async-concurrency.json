@@ -1,0 +1,49 @@
+{
+  "id": "async-concurrency",
+  "introduction": "A conceptual guide to tasks, scheduling, coordination, cancellation, shared state and error propagation in asynchronous programs.",
+  "learningObjectives": [
+    "Explain the difference between asynchronous work and concurrent execution.",
+    "Identify the task, scheduling, cancellation and shared-state rules a complete design must define.",
+    "Describe the approved asynchronous error-propagation requirement."
+  ],
+  "prerequisites": "Understand functions, runtime execution and structured error handling.",
+  "studyFocus": "Separate confirmed async error propagation from unconfirmed task syntax, scheduling and synchronization semantics.",
+  "sections": [
+    {
+      "title": "Scope",
+      "body": "This module documents asynchronous tasks and concurrent execution. The approved error-handling specification confirms that async task errors propagate through the structured error model.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Scope\", its relationship to Async & Concurrency, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Task model",
+      "body": "The exact task syntax, scheduler, execution model and task lifecycle require the canonical async/concurrency specification. Do not introduce unapproved keywords or operators.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Task model\", its relationship to Async & Concurrency, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Error propagation",
+      "body": "Async failures must preserve error identity and cause information as defined by the error-handling specification. Document cancellation and aggregation only if those rules are approved.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Error propagation\", its relationship to Async & Concurrency, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Shared state",
+      "body": "Synchronization, atomicity, ownership and data-race guarantees must be explicitly defined. Do not assume a particular threading model.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Shared state\", its relationship to Async & Concurrency, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Cancellation and shutdown",
+      "body": "Task cancellation, cooperative shutdown, timeout and cleanup semantics need authoritative specification before being presented as final behavior.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Cancellation and shutdown\", its relationship to Async & Concurrency, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Testing",
+      "body": "The approved testing vocabulary includes test, test suite, benchmark and fuzz declarations, with before each lifecycle form. Concurrency-specific test guarantees remain dependent on the async specification.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Testing\", its relationship to Async & Concurrency, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
