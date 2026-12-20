@@ -1,0 +1,49 @@
+{
+  "id": "documentation-learning",
+  "introduction": "This module defines documentation quality, learning pathways, reference conventions, examples, accessibility and maintenance expectations.",
+  "learningObjectives": [
+    "Explain the Academy's role as the central technical learning reference.",
+    "Apply consistent page structure, accuracy labels and source traceability.",
+    "Write examples that are either verified or clearly marked illustrative."
+  ],
+  "prerequisites": "No prerequisite; this module supports contributors and technical writers.",
+  "studyFocus": "Every normative statement needs an approved source; every implementation claim needs repository evidence; every test claim needs a reproducible result.",
+  "sections": [
+    {
+      "title": "Documentation purpose",
+      "body": "The Academy is the central learning and technical reference for WARIL Language, its subsystems, approved design decisions and implementation evidence.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Documentation purpose\", its relationship to Documentation & Learning Center, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Page structure",
+      "body": "Each module should provide an introduction, purpose, concepts, architecture, syntax or API references where approved, examples, security considerations, verification status and future work.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Page structure\", its relationship to Documentation & Learning Center, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Accuracy labels",
+      "body": "Use consistent labels for Approved, Draft, Planned, Implemented and Tested. Explain the evidence behind implementation and testing claims.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Accuracy labels\", its relationship to Documentation & Learning Center, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Examples",
+      "body": "Examples should be valid against the approved grammar. If execution is unavailable, label them illustrative and do not present output as a real interpreter result.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Examples\", its relationship to Documentation & Learning Center, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Learning pathways",
+      "body": "Organize content from beginner foundations to specification, implementation architecture, security, tooling and ecosystem topics.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Learning pathways\", its relationship to Documentation & Learning Center, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Maintenance",
+      "body": "Every normative page should identify its source specification and revision. Update cross-references when an approved decision changes.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Maintenance\", its relationship to Documentation & Learning Center, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
