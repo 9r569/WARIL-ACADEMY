@@ -1,0 +1,49 @@
+{
+  "id": "security-governance",
+  "introduction": "This module covers security ownership, review processes, vulnerability handling, policy, evidence, release governance and continuous improvement.",
+  "learningObjectives": [
+    "Explain how security decisions are reviewed, implemented and verified.",
+    "Trace a requirement from architecture control to implementation and test evidence.",
+    "Describe vulnerability, exception and release governance responsibilities."
+  ],
+  "prerequisites": "Read the WEA-24 Security Architecture module.",
+  "studyFocus": "Maintain traceability from risk and requirement to architecture, implementation, verification, owner and release decision.",
+  "sections": [
+    {
+      "title": "Governance purpose",
+      "body": "Security governance manages how security decisions are reviewed, recorded, implemented, verified and maintained across the WARIL project.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Governance purpose\", its relationship to Security Operations & Governance, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "WEA-24 register",
+      "body": "The approved WEA-24 register covers architectures WEA-24.1 through WEA-24.47. WEA-24.47 is Secure Hardware Resource Access, DMA Protection & Device Interface Security. Before proposing new architecture, compare against existing coverage, extend existing controls where practical and avoid duplicate domains. The full register remains the source for each entry's exact scope and dependencies.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"WEA-24 register\", its relationship to Security Operations & Governance, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Design and implementation states",
+      "body": "Approved architecture is a design decision. Implemented requires identifiable code or infrastructure. Tested requires reproducible evidence. These statuses must never be collapsed.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Design and implementation states\", its relationship to Security Operations & Governance, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Vulnerability handling",
+      "body": "A complete policy should define intake, triage, severity, ownership, remediation, disclosure and release coordination. Publish exact timelines only after policy approval.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Vulnerability handling\", its relationship to Security Operations & Governance, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Release governance",
+      "body": "Security-sensitive changes should be reviewed against threat assumptions, regression tests, compatibility and deployment impact.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Release governance\", its relationship to Security Operations & Governance, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Audit evidence",
+      "body": "Maintain traceability from requirement to architecture control, implementation, test and release. Preserve unresolved risks and exceptions.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Audit evidence\", its relationship to Security Operations & Governance, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
