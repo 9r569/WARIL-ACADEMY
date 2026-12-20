@@ -113,7 +113,7 @@
     navRoot.replaceChildren();
 
     const groups = new Map();
-    for (const item of modules) {
+    modules.forEach(item => {
       if (!groups.has(item.group)) groups.set(item.group, []);
       groups.get(item.group).push(item);
     });
@@ -177,7 +177,7 @@
     directoryRoot.replaceChildren();
     directoryRoot.classList.add("course-grid");
 
-    modules.forEach(item => {
+    for (const item of modules) {
       const card = document.createElement("a");
       card.className = "course-card";
       card.href = linkTo(item);
@@ -245,9 +245,10 @@
       progressWrap.dataset.progressModule = item.id;
       progressWrap.innerHTML = '<div class="progress-meta"><span class="progress-count"></span></div><div class="progress-track" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-fill"></span></div>';
       card.append(artwork, body, progressWrap);
-      updateProgressDisplay(item.id, Number(item.lessonCount || 0));
       directoryRoot.append(card);
-    });
+      const detail = await loadModuleContent(item);
+      updateProgressDisplay(item.id, (detail.sections || []).length);
+    }
   }
 
   function getLessonIllustration(moduleId, title) {
