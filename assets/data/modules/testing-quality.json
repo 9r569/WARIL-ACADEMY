@@ -1,0 +1,55 @@
+{
+  "id": "testing-quality",
+  "introduction": "Explore unit and integration testing, suites, benchmarks, fuzzing, lifecycle hooks, quality gates and evidence-based release confidence.",
+  "learningObjectives": [
+    "Explain the approved test, suite, benchmark, fuzz and before-each declaration forms.",
+    "Choose appropriate test levels for language, compiler, runtime and security behavior.",
+    "Record reproducible evidence without overstating coverage."
+  ],
+  "prerequisites": "Understand basic program structure and the approved testing declaration forms.",
+  "studyFocus": "A test declaration is syntax; a passing test is evidence. Record the exact tested component and scope.",
+  "sections": [
+    {
+      "title": "Testing philosophy",
+      "body": "Testing must provide evidence for language semantics, compiler behavior, runtime behavior, security controls and platform compatibility. A passing test suite is scoped evidence, not proof of total correctness.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Testing philosophy\", its relationship to Testing & Quality Assurance, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Approved declaration forms",
+      "body": "The approved readable testing forms include test name(), test suite Name { ... }, benchmark name(), fuzz name(...), and before each { ... }. The @ annotation symbol is removed.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Approved declaration forms\", its relationship to Testing & Quality Assurance, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Test suites and lifecycle",
+      "body": "Test suites group related tests. The approved before each form expresses per-test setup. Additional lifecycle forms and teardown behavior must follow the full testing specification.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Test suites and lifecycle\", its relationship to Testing & Quality Assurance, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Benchmarks",
+      "body": "Benchmark declarations are part of the approved syntax direction. Benchmark methodology, statistical reporting and performance thresholds need a dedicated approved policy.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Benchmarks\", its relationship to Testing & Quality Assurance, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Fuzzing",
+      "body": "Fuzz declarations are part of the approved syntax direction. Input generation, corpus handling, reproducibility and crash triage require specification and tool implementation.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Fuzzing\", its relationship to Testing & Quality Assurance, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Quality gates",
+      "body": "Quality gates should include correctness, regression, security, portability and documentation checks. Define exact gates in release policy rather than inventing thresholds.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Quality gates\", its relationship to Testing & Quality Assurance, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Evidence reporting",
+      "body": "Record test command, environment, version, date, scope and result. Do not describe approved designs as tested.",
+      "anchor": "section-7",
+      "reviewQuestion": "Can you explain the purpose of \"Evidence reporting\", its relationship to Testing & Quality Assurance, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
