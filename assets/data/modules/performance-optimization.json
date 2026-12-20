@@ -1,0 +1,49 @@
+{
+  "id": "performance-optimization",
+  "introduction": "Explore measurement discipline, profiling, optimization boundaries, workload characteristics, resource costs and regression prevention.",
+  "learningObjectives": [
+    "Explain measurement-first performance engineering.",
+    "Identify workload, environment and repeatability details needed for benchmarks.",
+    "Ensure optimizations preserve language semantics, diagnostics and security invariants."
+  ],
+  "prerequisites": "Understand execution, compiler/runtime boundaries and testing methodology.",
+  "studyFocus": "Publish measured results with environment and method. No general WARIL compiler/runtime performance claim is established yet.",
+  "sections": [
+    {
+      "title": "Performance principles",
+      "body": "Performance work should begin with a measured workload and a repeatable baseline. Avoid claims based on unrepeatable microbenchmarks or unverified estimates.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Performance principles\", its relationship to Performance & Optimization, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Measurement",
+      "body": "Record hardware, OS, runtime/compiler version, workload, warm-up, repetitions and measurement method. Keep correctness and performance results distinct.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Measurement\", its relationship to Performance & Optimization, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Optimization safety",
+      "body": "Optimizations must preserve approved language semantics, error behavior and security invariants. Compiler and IR integrity controls apply to transformations.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Optimization safety\", its relationship to Performance & Optimization, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Resource cost",
+      "body": "Measure time, memory and other relevant resource use within defined workloads. Do not publish numeric targets without an approved performance policy.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Resource cost\", its relationship to Performance & Optimization, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Regression control",
+      "body": "Benchmarks can detect trends but do not alone prove correctness. Pair performance tracking with regression and semantic tests.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Regression control\", its relationship to Performance & Optimization, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Status",
+      "body": "No general WARIL compiler/runtime performance claim should be made until the relevant implementation and reproducible benchmark evidence exist.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Status\", its relationship to Performance & Optimization, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
