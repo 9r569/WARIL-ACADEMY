@@ -428,6 +428,7 @@
 
     fragment.append(breadcrumb, hero, overview, outcomes, courseInfo, lessons, accuracy, pagination);
     moduleRoot.replaceChildren(fragment);
+    updateProgressDisplay(item.id, (item.sections || []).length);
     if (tocRoot) tocRoot.replaceChildren();
   }
 
