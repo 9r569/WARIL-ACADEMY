@@ -1,0 +1,49 @@
+{
+  "id": "modules-packages",
+  "introduction": "This module outlines module boundaries, imports, package identity, dependency resolution, versioning and reproducible builds.",
+  "learningObjectives": [
+    "Explain how modules and packages organize reusable source and libraries.",
+    "Identify import, dependency, version and integrity rules that need formal definition.",
+    "Explain why reproducible dependency resolution matters."
+  ],
+  "prerequisites": "Understand source files, declarations and the language's project organization.",
+  "studyFocus": "Treat package resolution and dependency integrity as design requirements until exact grammar, resolver behavior and tooling are specified.",
+  "sections": [
+    {
+      "title": "Purpose",
+      "body": "Modules and packages provide organization and reuse boundaries for WARIL source and libraries. The exact import and package grammar must come from the approved language specification.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Purpose\", its relationship to Modules & Package Management, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Module identity",
+      "body": "Document module names, package identity and resolution rules only after the canonical package design defines them.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Module identity\", its relationship to Modules & Package Management, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Dependencies",
+      "body": "Dependency selection, version constraints, transitive resolution, lockfiles and integrity verification require an approved package-management specification.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Dependencies\", its relationship to Modules & Package Management, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Build reproducibility",
+      "body": "A reproducible build requires stable inputs and recorded dependency resolution. Do not claim deterministic builds until implemented and tested.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Build reproducibility\", its relationship to Modules & Package Management, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Trust and supply chain",
+      "body": "Package provenance, integrity, signature verification and vulnerability handling should align with WEA-24 security governance.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Trust and supply chain\", its relationship to Modules & Package Management, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Compatibility",
+      "body": "Package API compatibility and versioning policies must be explicit; avoid inventing semantic-versioning guarantees.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Compatibility\", its relationship to Modules & Package Management, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
