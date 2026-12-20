@@ -1,0 +1,49 @@
+{
+  "id": "memory-resources",
+  "introduction": "Study allocation responsibilities, resource lifetimes, cleanup guarantees, limits and the safety requirements around resource access.",
+  "learningObjectives": [
+    "Distinguish binding mutability from object mutability, ownership and lifetime.",
+    "Identify the lifecycle questions that a memory and resource model must answer.",
+    "Explain why limits, cleanup and failure behavior need explicit rules."
+  ],
+  "prerequisites": "Understand values, bindings, runtime responsibilities and resource lifetimes.",
+  "studyFocus": "Do not infer memory ownership from const/set. Explain ownership, lifetime, cleanup and exhaustion only where the memory/runtime specification defines them.",
+  "sections": [
+    {
+      "title": "Scope",
+      "body": "This module covers how WARIL programs and runtime components acquire, own, use and release memory and other resources. Exact ownership semantics must be sourced from the approved memory specification.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Scope\", its relationship to Memory & Resource Management, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Binding and value rules",
+      "body": "The approved const/set distinction defines binding mutability, not by itself object mutability, memory ownership or lifetime. Do not conflate these concepts.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Binding and value rules\", its relationship to Memory & Resource Management, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Resource lifecycle",
+      "body": "Document acquisition, ownership transfer, borrowing, cleanup and failure behavior only when the language/runtime design defines them.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Resource lifecycle\", its relationship to Memory & Resource Management, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Limits and exhaustion",
+      "body": "Resource limits and exhaustion handling must be explicit and coordinated with runtime and security architecture. Do not invent numeric quotas.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Limits and exhaustion\", its relationship to Memory & Resource Management, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Concurrency interactions",
+      "body": "Shared resources require synchronization and lifecycle rules consistent with the concurrency design. Avoid assuming thread safety from a type or API name.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Concurrency interactions\", its relationship to Memory & Resource Management, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Verification",
+      "body": "Tests should cover normal cleanup, early exit, errors, nested resource use, exhaustion and repeated operations. Record actual evidence separately.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Verification\", its relationship to Memory & Resource Management, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
