@@ -1,0 +1,49 @@
+{
+  "id": "developer-tools",
+  "introduction": "A guide to editor support, language services, formatting, diagnostics, project workflows and developer-tool integration.",
+  "learningObjectives": [
+    "Identify the roles of editor support, diagnostics, formatting and project tools.",
+    "Explain how tooling depends on an accurate language grammar and error model.",
+    "Distinguish planned integrations from tools that are actually maintained."
+  ],
+  "prerequisites": "Understand the language grammar and diagnostic categories.",
+  "studyFocus": "Only describe tools as available when a maintained repository implementation can be linked and tested.",
+  "sections": [
+    {
+      "title": "Tooling scope",
+      "body": "Developer tooling may include editors, language services, formatters, diagnostics and project workflows. The actual supported tool list must be maintained from repository evidence.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Tooling scope\", its relationship to Developer Tools & IDE, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Editor support",
+      "body": "Syntax highlighting and completion should follow the canonical grammar. Do not mark an editor integration as available without a maintained implementation.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Editor support\", its relationship to Developer Tools & IDE, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Diagnostics integration",
+      "body": "Tooling should surface structured syntax, type, runtime and system diagnostics without losing stable error codes or source context.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Diagnostics integration\", its relationship to Developer Tools & IDE, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Formatting",
+      "body": "A formatter must preserve program meaning and follow approved naming, whitespace and block conventions. No canonical formatter rules are assumed here.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Formatting\", its relationship to Developer Tools & IDE, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Project workflows",
+      "body": "Build, run, test and package commands should be documented only after the relevant CLI tools exist and are verified.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Project workflows\", its relationship to Developer Tools & IDE, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "IDE and language server",
+      "body": "Language-server protocol support, debugging and refactoring features are planned topics unless their implementation can be linked and tested.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"IDE and language server\", its relationship to Developer Tools & IDE, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
