@@ -7,3 +7,95 @@
 @media(max-width:680px){:root{--header:60px}.topbar{padding:0 15px}.mobile-menu{display:grid;width:34px;height:34px;gap:3px;align-content:center;padding:8px}.mobile-menu span{height:2px;width:16px;background:var(--text);display:block}.brand{gap:9px}.brand-logo{width:32px;height:32px}.brand-name{font-size:12px}.topbar-actions{gap:8px}.search-trigger{width:37px;justify-content:center;padding:0}.search-trigger>span:nth-child(2),.search-trigger kbd{display:none}.search-symbol{font-size:21px}.icon-button{width:35px;height:35px}.github-link{font-size:0}.github-link span{font-size:17px}.app-shell{display:block}.sidebar{position:fixed;top:var(--header);left:0;bottom:0;width:min(320px,86vw);height:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:var(--shadow)}body.menu-open .sidebar{transform:translateX(0)}body.menu-open:after{content:"";position:fixed;inset:var(--header) 0 0;background:#0008;z-index:15}.content-wrap{padding:24px 20px 0}.breadcrumbs{margin-bottom:20px}.hero{min-height:0;padding:12px 0 26px}.hero h1{font-size:clamp(34px,10vw,46px);margin-top:18px}.hero-copy{font-size:13px;max-width:470px}.hero-art{width:220px;height:190px;right:-95px;top:55px;opacity:.17}.code-card{transform:scale(.8) rotate(-4deg);transform-origin:top left;left:0;top:30px}.orbit{display:none}.floating-chip{display:none}.hero-actions{flex-wrap:wrap}.hero-meta{gap:9px 14px;flex-wrap:wrap;font-size:9px;margin-top:23px}.intro-section,.learning-section,.principles-section{padding:32px 0}.section-heading h2,.principles-section h2{font-size:23px}.lead{font-size:16px}.intro-section>p:not(.lead){font-size:13px}.module-grid{grid-template-columns:1fr;gap:9px}.module-card,.module-card:last-child{grid-column:auto;min-height:0;padding:15px}.module-icon{margin:15px 0 9px}.module-card p{margin-bottom:12px}.next-section{display:block;padding:20px;margin:28px 0}.next-section h2{font-size:19px}.next-section .primary-button{margin-top:18px;white-space:normal}.page-footer{grid-template-columns:1fr;gap:5px}.page-footer>a{grid-column:1;grid-row:auto;margin-top:8px}.section-index{display:none}}
 @media(max-width:380px){.brand-name{font-size:10px}.topbar{padding:0 10px}.content-wrap{padding-left:16px;padding-right:16px}.hero h1{font-size:33px}.hero-actions a{width:100%}.hero-meta{display:grid;gap:7px}.section-heading{align-items:flex-start;gap:10px}.text-link{max-width:100px;text-align:right;line-height:1.5}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* WARIL Academy visual refinement: clean, high-contrast editorial documentation */
+:root{
+  --bg:#101820;--surface:#17232e;--surface-2:#1c2a36;--surface-3:#263846;
+  --text:#f4f7fa;--muted:#c0cbd3;--subtle:#9aaab6;--line:#344653;
+  --blue:#38bdf8;--amber:#f59e0b;--header:72px;--sidebar:292px;--toc:210px;
+}
+:root[data-theme=light]{
+  --bg:#f1f5f9;--surface:#ffffff;--surface-2:#e8eef3;--surface-3:#dce6ed;
+  --text:#17232e;--muted:#435563;--subtle:#5c6e7b;--line:#cbd6df;
+  --blue:#007eaf;--amber:#9b5b00;
+}
+body{font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.72}
+.topbar{padding:0 34px;gap:28px}
+.brand-link{gap:13px}.brand-logo{width:42px;height:42px}
+.brand-name{font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;letter-spacing:.025em}
+.topbar-actions{gap:20px}
+.search-trigger{width:270px;height:42px;border-radius:4px;background:var(--surface);font-size:14px}
+.icon-button{width:42px;height:42px;border-radius:4px}
+.github-link{font-size:14px}
+.app-shell{grid-template-columns:var(--sidebar) minmax(0,1fr) var(--toc)}
+.sidebar-scroll{padding:30px 18px}
+.side-label,.toc-title{font-size:11px;letter-spacing:.09em}
+.nav-link{font-size:14px;line-height:1.5;padding:10px 12px;border-radius:3px}
+.nav-number{font-size:11px}
+.sidebar-footer{font-size:12px}
+.version{font-size:11px}
+.content-wrap{max-width:1120px;padding:42px 64px 0}
+.breadcrumbs{font-size:11px;letter-spacing:.08em}
+.hero{min-height:0;padding:28px 0 54px}
+.hero h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(40px,4.2vw,54px);font-weight:700;letter-spacing:-.035em;line-height:1.14;max-width:760px}
+.hero h1 span{color:var(--blue)}
+.hero-copy{font-size:18px;line-height:1.7;max-width:660px;color:var(--muted)}
+.primary-button,.secondary-button{min-height:46px;border-radius:4px;font-size:14px;padding:0 19px}
+.hero-meta{font-size:13px;gap:24px}
+.hero-art{display:none}
+.intro-section,.learning-section,.principles-section{padding:52px 0}
+.section-heading h2,.principles-section h2,.next-section h2{font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:700;letter-spacing:-.025em}
+.eyebrow{font-size:11px;letter-spacing:.09em}
+.lead{font-size:20px;line-height:1.65;font-weight:600}
+.intro-section>p:not(.lead){font-size:16px;line-height:1.85}
+.callout{background:var(--surface-2);border:0;border-left:3px solid var(--blue);border-radius:0;padding:18px 20px}
+.callout p{font-size:15px}
+.text-link{font-size:14px}
+.module-grid{display:block;border-top:1px solid var(--line)}
+.module-card,.module-card.featured,.module-card:last-child{
+  display:grid;grid-template-columns:56px minmax(0,1fr) auto;grid-template-rows:auto auto;
+  align-items:center;gap:4px 18px;min-height:0;padding:20px 8px;
+  background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;
+  transition:background .15s ease;
+}
+.module-card:hover{background:var(--surface-2);border-color:var(--line);transform:none}
+.module-top{grid-column:1;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.module-number{font-size:13px;font-weight:600}
+.module-tag{font-size:10px}
+.module-icon{display:none}
+.module-card h3{grid-column:2;grid-row:1;font-size:17px;font-weight:700;margin:0}
+.module-card p{grid-column:2;grid-row:2;font-size:14px;line-height:1.55;margin:0;color:var(--muted)}
+.module-bottom{grid-column:3;grid-row:1 / span 2;margin:0;padding:0;border:0;font-size:12px;white-space:nowrap}
+.section-copy{font-size:16px;line-height:1.8}
+.editor-window{border:1px solid #40515d;border-radius:3px}
+.editor-header{height:48px}.editor-tab{font-size:13px}.copy-button{font-size:12px;border-radius:3px}
+.code-block{font-size:14px;line-height:2.1}
+.editor-footer{font-size:12px}
+.code-note{font-size:13px}
+.next-section{margin:42px 0;padding:28px 0;background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0}
+.next-section h2{font-size:25px}.next-section p{font-size:15px;line-height:1.7}
+.toc{padding:42px 18px}
+.toc-link{font-size:13px;padding:9px 0 9px 13px}
+.toc-note{background:var(--surface-2);border:0;border-radius:0;padding:16px}
+.toc-note strong{font-size:13px}.toc-note p{font-size:12px}
+.page-footer{padding:28px 0 40px}
+.footer-brand{font-size:15px}.page-footer p{font-size:13px}.page-footer>span,.page-footer>a{font-size:12px}
+.search-trigger,.icon-button,.primary-button,.secondary-button,.module-card,.toc-note{box-shadow:none}
+@media(max-width:1250px){.app-shell{grid-template-columns:var(--sidebar) minmax(0,1fr)}.content-wrap{padding-left:48px;padding-right:48px}}
+@media(max-width:900px){.content-wrap{padding-left:34px;padding-right:34px}.module-card,.module-card.featured,.module-card:last-child{grid-column:auto}}
+@media(max-width:680px){
+  :root{--header:62px}
+  .topbar{padding:0 16px;gap:10px}.brand-logo{width:36px;height:36px}.brand-name{font-size:13px}
+  .topbar-actions{gap:8px}.search-trigger{height:38px}
+  .content-wrap{padding:26px 20px 0}
+  .hero{padding:16px 0 34px}.hero h1{font-size:38px;line-height:1.16}
+  .hero-copy{font-size:16px}.hero-meta{font-size:12px;gap:8px 16px}
+  .intro-section,.learning-section,.principles-section{padding:36px 0}
+  .section-heading h2,.principles-section h2{font-size:26px}
+  .lead{font-size:18px}.intro-section>p:not(.lead){font-size:15px}
+  .module-card,.module-card.featured,.module-card:last-child{grid-template-columns:42px minmax(0,1fr);padding:17px 4px;gap:4px 12px}
+  .module-top{grid-column:1;grid-row:1 / span 2}.module-card h3{font-size:16px}
+  .module-card p{font-size:14px}.module-bottom{grid-column:2;grid-row:3;margin-top:8px}
+  .next-section{padding:25px 0}.next-section h2{font-size:22px}
+}
+@media(max-width:380px){.content-wrap{padding-left:16px;padding-right:16px}.hero h1{font-size:34px}}
