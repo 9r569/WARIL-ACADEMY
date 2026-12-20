@@ -1,0 +1,67 @@
+{
+  "id": "language-specification",
+  "introduction": "A structured reference for grammar, lexical rules, declarations, expressions, types, statements and compatibility requirements. Only approved specification decisions should be treated as normative.",
+  "learningObjectives": [
+    "Separate normative approved rules from draft grammar material.",
+    "Identify lexical, declaration, operator, testing and error-handling rules currently recorded.",
+    "Recognize which language rules still require the canonical specification."
+  ],
+  "prerequisites": "Understand the Language Overview and its approved syntax decisions.",
+  "studyFocus": "This is the authority-facing module. Separate approved decisions from draft lexical and grammar work, and never fill missing grammar rules by assumption.",
+  "sections": [
+    {
+      "title": "Normative status",
+      "body": "This page is an index to approved language decisions captured in the project context. It is not a complete formal grammar. Rules not explicitly recorded here must be sourced from the canonical specification before being documented as final.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Normative status\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Lexical and source conventions",
+      "body": "The source extension is .war. The recorded preliminary lexical design specifies UTF-8 source text, Unicode identifiers normalized to NFC and checked against XID identifier rules, lowercase case-sensitive keywords, and English-only syntax initially. Braces {} delimit blocks. The preliminary draft also records statement termination by newline or an optional semicolon. These lexical and termination details are DRAFT material and must not be presented as a fully finalized grammar.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Lexical and source conventions\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Bindings",
+      "body": "const declares an immutable binding; set declares a reassignable binding. Reassignment must preserve the binding's established type. Preliminary grammar material also records fn as a function-declaration keyword, but its complete signature grammar and semantics must be checked against the current approved language specification before being treated as final.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Bindings\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Numeric type",
+      "body": "num is the approved unified numeric type. Numeric representation, overflow, precision, literal grammar and conversion behavior require the detailed specification.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Numeric type\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Operator reference",
+      "body": "Arithmetic: + - * / % **. Comparison: == != > < >= <=. Assignment: = += -= *= /= %= . Increment/decrement: ++ --. Logical: & | !. Bitwise: ^ ~ << >>.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Operator reference\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Output and UI display",
+      "body": "display(content) is the console output keyword. show is used for UI display. The existence of show in syntax is not evidence of a completed UI rendering engine.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Output and UI display\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Testing declaration forms",
+      "body": "Approved readable forms include test name(), test suite Name { ... }, benchmark name(), fuzz name(...), before each { ... }. The old annotation-style @ approach is removed.",
+      "anchor": "section-7",
+      "reviewQuestion": "Can you explain the purpose of \"Testing declaration forms\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Error handling",
+      "body": "The approved error-handling design includes structured error objects and stable codes; syntax, type, runtime and system categories; try, multiple typed catch clauses, optional finally, throw, propagation and cause preservation; async error propagation; recoverable versus fatal errors; safe diagnostics and production information-leakage protections. Full grammar details should be copied from the approved Part 2 specification.",
+      "anchor": "section-8",
+      "reviewQuestion": "Can you explain the purpose of \"Error handling\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Unspecified grammar",
+      "body": "Do not invent operator precedence, associativity, complete function grammar, class/object syntax, generics, imports, string interpolation, nullability, pattern matching or other missing rules. The preliminary grammar/AST work is draft material. Label each rule as Approved or Draft and link the exact specification revision that establishes it.",
+      "anchor": "section-9",
+      "reviewQuestion": "Can you explain the purpose of \"Unspecified grammar\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
