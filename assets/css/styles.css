@@ -533,3 +533,31 @@ body{font-size:18px;line-height:1.75}
  .site-footer a:last-child{margin-left:0}
  .next-reading{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Lesson learning diagrams */
+.lesson-illustration{
+  margin:24px 0 8px;
+  padding:14px;
+  border:1px solid #D6E4D9;
+  border-radius:10px;
+  background:#FFFFFF;
+}
+.lesson-illustration img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:340px;
+  object-fit:contain;
+  border-radius:6px;
+}
+.lesson-illustration figcaption{
+  margin-top:10px;
+  color:#222222;
+  font:16px/1.6 Arial,Helvetica,sans-serif;
+  text-align:center;
+}
+@media(max-width:680px){
+  .lesson-illustration{margin:18px 0 6px;padding:8px}
+  .lesson-illustration img{max-height:260px}
+}
