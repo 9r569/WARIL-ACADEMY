@@ -39,15 +39,62 @@
     <main class="reading-area" id="main-content">
       <div class="reading-inner home-content">
         <div class="breadcrumbs"><span>WARIL ACADEMY</span><span>/</span><span>DOCUMENTATION</span></div>
-        <section class="welcome-section" id="about">
-          <div class="eyebrow"><span></span> WARIL LANGUAGE LEARNING PLATFORM</div>
-          <h1>Learn WARIL.<br><span>One lesson at a time.</span></h1>
-          <p class="welcome-copy">Explore 23 structured courses covering WARIL foundations, language design, compiler, runtime, security and the wider ecosystem. Learn step by step through organized lessons.</p>
-          <div class="welcome-actions">
-            <a class="primary-button" href="module.html?id=introduction">Start with the introduction <span aria-hidden="true">></span></a>
-            <a class="plain-link" href="#module-directory">Browse all courses</a>
+        <section class="academy-hero" id="about" aria-label="WARIL Academy highlights">
+          <div class="hero-slides" aria-live="polite">
+            <article class="hero-slide is-active" data-slide="0" aria-hidden="false">
+              <img class="hero-artwork" src="assets/images/hero/hero-learning.svg" alt="Illustration of a programming learning workspace with WARIL code on screen" fetchpriority="high">
+              <div class="hero-shade"></div>
+              <div class="hero-slide-content">
+                <div class="hero-eyebrow"><span></span> WARIL LANGUAGE LEARNING PLATFORM</div>
+                <h1>Learn WARIL.<br><span>One lesson at a time.</span></h1>
+                <p>Explore 23 structured courses covering language foundations, compiler, runtime, security and the wider ecosystem. Learn step by step through organized lessons.</p>
+                <div class="hero-actions">
+                  <a class="hero-primary" href="module.html?id=introduction">Start learning <span aria-hidden="true">></span></a>
+                  <a class="hero-secondary" href="#module-directory">Browse all courses</a>
+                </div>
+                <div class="hero-meta"><span>23 courses</span><span>Beginner to advanced</span><span>Structured lessons</span></div>
+              </div>
+            </article>
+            <article class="hero-slide" data-slide="1" aria-hidden="true">
+              <img class="hero-artwork" src="assets/images/hero/hero-compiler.svg" alt="Illustration of compiler stages from source code through parsing and analysis">
+              <div class="hero-shade"></div>
+              <div class="hero-slide-content">
+                <div class="hero-eyebrow"><span></span> UNDERSTAND THE TECHNOLOGY</div>
+                <h2>Explore how a<br><span>programming language works.</span></h2>
+                <p>Study syntax, language rules, compiler architecture, intermediate representation and execution concepts with organized learning material.</p>
+                <div class="hero-actions">
+                  <a class="hero-primary" href="module.html?id=compiler-architecture">Explore compiler course <span aria-hidden="true">></span></a>
+                  <a class="hero-secondary" href="#module-directory">View courses</a>
+                </div>
+                <div class="hero-meta"><span>Language design</span><span>Compiler concepts</span><span>Technical learning</span></div>
+              </div>
+            </article>
+            <article class="hero-slide" data-slide="2" aria-hidden="true">
+              <img class="hero-artwork" src="assets/images/hero/hero-security.svg" alt="Illustration of a shield representing secure software architecture">
+              <div class="hero-shade"></div>
+              <div class="hero-slide-content">
+                <div class="hero-eyebrow"><span></span> ENGINEERING WITH SECURITY IN MIND</div>
+                <h2>Build knowledge in<br><span>secure software design.</span></h2>
+                <p>Explore security architecture, runtime protection, memory safety, resource controls and the engineering principles behind reliable systems.</p>
+                <div class="hero-actions">
+                  <a class="hero-primary" href="module.html?id=security-architecture">Study security architecture <span aria-hidden="true">></span></a>
+                  <a class="hero-secondary" href="#module-directory">Browse curriculum</a>
+                </div>
+                <div class="hero-meta"><span>Security foundations</span><span>Architecture</span><span>Responsible engineering</span></div>
+              </div>
+            </article>
           </div>
-          <div class="welcome-meta"><span>23 courses</span><span>Beginner to advanced</span><span>Design and implementation reference</span></div>
+          <div class="hero-controls">
+            <div class="hero-pagination" role="group" aria-label="Choose hero slide">
+              <button class="hero-dot is-active" type="button" aria-label="Show slide 1" aria-pressed="true" data-go-to="0"></button>
+              <button class="hero-dot" type="button" aria-label="Show slide 2" aria-pressed="false" data-go-to="1"></button>
+              <button class="hero-dot" type="button" aria-label="Show slide 3" aria-pressed="false" data-go-to="2"></button>
+            </div>
+            <div class="hero-arrows">
+              <button class="hero-arrow" type="button" data-direction="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button class="hero-arrow" type="button" data-direction="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+          </div>
         </section>
         <section class="about-section" id="language">
           <div class="section-kicker">THE LANGUAGE</div>
