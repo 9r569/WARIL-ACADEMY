@@ -1,0 +1,49 @@
+{
+  "id": "data-scientific",
+  "introduction": "A reference for numerical workloads, data structures, scientific operations, precision, performance and interoperability.",
+  "learningObjectives": [
+    "Explain how numeric and data APIs support scientific workloads.",
+    "Recognize the approved num type and the limits of currently recorded numeric semantics.",
+    "Keep Math Engine matrix/vector test evidence separate from compiler or standard-library claims."
+  ],
+  "prerequisites": "Basic numeric and programming concepts are recommended.",
+  "studyFocus": "The Math Engine evidence is limited to matrix/vector operations tested in Node; do not generalize it to a WARIL runtime or standard library.",
+  "sections": [
+    {
+      "title": "Scope",
+      "body": "This module covers data-oriented and scientific computing topics that may be provided by the language or its libraries. It does not imply an existing numerical library beyond separately verified implementations.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Scope\", its relationship to Data & Scientific Computing, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Numeric foundation",
+      "body": "num is the approved unified numeric type. Precision, integer/floating representation, overflow, rounding and conversion rules require the detailed numeric specification.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Numeric foundation\", its relationship to Data & Scientific Computing, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Existing implementation evidence",
+      "body": "A separate WARIL Math Engine v0.2-1 project has been recorded as having Node tests pass for matrix and vector operations. This evidence applies only to that project and those operations; it does not establish a complete WARIL compiler or standard library.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Existing implementation evidence\", its relationship to Data & Scientific Computing, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Data structures",
+      "body": "Array, matrix, vector, tensor and collection APIs must be documented from their own approved contracts. Do not assume shape, indexing or mutation semantics.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Data structures\", its relationship to Data & Scientific Computing, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Scientific correctness",
+      "body": "Numerical algorithms should document precision, stability, domain restrictions and expected error. Benchmarks must not replace correctness tests.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Scientific correctness\", its relationship to Data & Scientific Computing, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Interoperability",
+      "body": "Data interchange with host libraries requires explicit memory layout, ownership, type conversion and platform compatibility rules.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Interoperability\", its relationship to Data & Scientific Computing, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
