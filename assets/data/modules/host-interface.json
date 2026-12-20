@@ -1,0 +1,49 @@
+{
+  "id": "host-interface",
+  "introduction": "This module describes host boundaries, foreign interfaces, capability exposure, data conversion, lifecycle rules and integration safety.",
+  "learningObjectives": [
+    "Explain the boundary between WARIL programs and their host environment.",
+    "Describe explicit capability access, validation, ownership and error conversion.",
+    "Identify host integrations as security-sensitive trust boundaries."
+  ],
+  "prerequisites": "Understand runtime architecture and security trust boundaries.",
+  "studyFocus": "Every host operation is a trust boundary. Explain permissions, input validation, ownership and failure behavior before describing a capability as supported.",
+  "sections": [
+    {
+      "title": "Boundary purpose",
+      "body": "The host interface defines how WARIL code can interact with the environment in which it runs. Exact host APIs and calling conventions require the approved host-interface design.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Boundary purpose\", its relationship to Host Interface & Integrations, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Capability exposure",
+      "body": "Host capabilities should be explicit and limited to the authority a program needs. Avoid unrestricted ambient access to files, devices, processes or network services.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Capability exposure\", its relationship to Host Interface & Integrations, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Data conversion",
+      "body": "Cross-boundary values need defined representation, ownership, validation and error conversion. Do not assume automatic conversion semantics.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Data conversion\", its relationship to Host Interface & Integrations, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Lifecycle",
+      "body": "Host resources require explicit creation, use, release and failure behavior coordinated with runtime resource management.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Lifecycle\", its relationship to Host Interface & Integrations, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Security controls",
+      "body": "Host calls are trust boundaries and should be covered by WEA-24 controls, diagnostics redaction and permission policy.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Security controls\", its relationship to Host Interface & Integrations, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Integrations",
+      "body": "List a host integration as supported only when its API, platform scope and verification evidence are available.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Integrations\", its relationship to Host Interface & Integrations, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
