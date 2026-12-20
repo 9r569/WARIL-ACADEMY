@@ -1,0 +1,55 @@
+{
+  "id": "language-overview",
+  "introduction": "A guided map of the language: declarations, values, expressions, control flow, functions, types and the principles that connect them.",
+  "learningObjectives": [
+    "Read the approved declaration, type and operator decisions.",
+    "Explain the difference between console output and UI display syntax.",
+    "Apply the readability and consistency principles without changing approved syntax."
+  ],
+  "prerequisites": "Read the Introduction to WARIL Language first.",
+  "studyFocus": "Use this module as the quick conceptual map. When a syntax detail is approved, preserve it consistently; when it is only draft, label it instead of presenting it as final.",
+  "sections": [
+    {
+      "title": "Language design principles",
+      "body": "The recorded design principle is readability first: prefer clear, familiar words over punctuation-heavy syntax where that improves beginner comprehension. Do not silently replace already-approved syntax or operators.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Language design principles\", its relationship to Language Overview, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Declarations and mutability",
+      "body": "The approved declaration distinction is const for immutable bindings and set for reassignable bindings. Reassignment must preserve the declared type.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Declarations and mutability\", its relationship to Language Overview, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Types and values",
+      "body": "The unified numeric type is num. Further type-system details, conversions, inference rules and value semantics must be taken from the approved master specification rather than inferred.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Types and values\", its relationship to Language Overview, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Expressions and operators",
+      "body": "Approved arithmetic operators: +, -, *, /, %, **. Comparisons: ==, !=, >, <, >=, <=. Assignment forms: =, +=, -=, *=, /=, %=. Increment/decrement: ++ and --.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Expressions and operators\", its relationship to Language Overview, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Logical and bitwise operations",
+      "body": "Logical operators are &, | and !. Bitwise operators are ^, ~, << and >>; & and | are not the bitwise forms. Keep this distinction consistent in examples and documentation.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Logical and bitwise operations\", its relationship to Language Overview, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Program blocks and output",
+      "body": "Blocks use braces {}. display(content) is the console-output form. show is reserved for UI display; this does not establish that a UI runtime is implemented.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Program blocks and output\", its relationship to Language Overview, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Naming and syntax conventions",
+      "body": "Keywords are lowercase. The @ symbol is removed from WARIL syntax, including testing annotations and reflection/metadata. Prefer readable lowercase declaration forms.",
+      "anchor": "section-7",
+      "reviewQuestion": "Can you explain the purpose of \"Naming and syntax conventions\", its relationship to Language Overview, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
