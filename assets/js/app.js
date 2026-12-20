@@ -43,7 +43,7 @@
     return svg;
   }
 
-  const linkTo = (item, hash = "")
+  const linkTo = (item, hash = "") =>
     `module.html?id=${encodeURIComponent(item.id)}${hash ? "#" + encodeURIComponent(hash) : ""}`;
 
   const escapeText = value => String(value).replace(/[&<>"']/g, char => ({
