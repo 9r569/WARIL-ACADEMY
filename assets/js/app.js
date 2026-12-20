@@ -16,7 +16,34 @@
   let selectedResult = 0;
   let resultLinks = [];
 
-  const linkTo = (item, hash = "") =>
+
+  function makeIcon(name, className = "ui-icon") {
+    const paths = {
+      search: "M21 21l-4.34-4.34M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z",
+      chevron: "m9 18 6-6-6-6",
+      book: "M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Zm0 0V19",
+      file: "M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6",
+      menu: "M4 6h16M4 12h16M4 18h16",
+      close: "m6 6 12 12M18 6 6 18",
+      info: "M12 8h.01M11 12h1v5h1 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z"
+    };
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", className);
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", paths[name] || paths.file);
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "1.8");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("stroke-linejoin", "round");
+    svg.append(path);
+    return svg;
+  }
+
+  const linkTo = (item, hash = "")
     `module.html?id=${encodeURIComponent(item.id)}${hash ? "#" + encodeURIComponent(hash) : ""}`;
 
   const escapeText = value => String(value).replace(/[&<>"']/g, char => ({
@@ -43,10 +70,31 @@
       const section = document.createElement("section");
       section.className = "nav-group";
 
-      const heading = document.createElement("div");
-      heading.className = "nav-group-title";
-      heading.textContent = group;
-      section.append(heading);
+      const heading = document.createElement("button");
+      heading.type = "button";
+      heading.className = "nav-group-toggle";
+      heading.setAttribute("aria-expanded", String(items.some(item => item.id === currentId)));
+      heading.setAttribute("aria-controls", "nav-items-" + items[0].id);
+      const groupIcon = makeIcon("book", "nav-group-icon");
+      const title = document.createElement("span");
+      title.className = "nav-group-label";
+      title.textContent = group;
+      const count = document.createElement("span");
+      count.className = "nav-group-count";
+      count.textContent = String(items.length);
+      const chevron = makeIcon("chevron", "nav-chevron");
+      heading.append(groupIcon, title, count, chevron);
+
+      const list = document.createElement("div");
+      list.className = "nav-group-items";
+      list.id = "nav-items-" + items[0].id;
+      list.hidden = !items.some(item => item.id === currentId);
+
+      heading.addEventListener("click", () => {
+        const expanded = heading.getAttribute("aria-expanded") === "true";
+        heading.setAttribute("aria-expanded", String(!expanded));
+        list.hidden = expanded;
+      });
 
       items.forEach(item => {
         const a = document.createElement("a");
@@ -59,13 +107,15 @@
         number.textContent = item.number;
 
         const label = document.createElement("span");
+        label.className = "nav-link-label";
         label.textContent = item.shortTitle;
 
         a.append(number, label);
         a.addEventListener("click", closeMenu);
-        section.append(a);
+        list.append(a);
       });
 
+      section.append(heading, list);
       navRoot.append(section);
     });
   }
@@ -109,7 +159,7 @@
         const open = document.createElement("span");
         open.className = "directory-open";
         open.setAttribute("aria-hidden", "true");
-        open.textContent = ">";
+        open.append(makeIcon("chevron", "directory-chevron"));
 
         a.append(number, copy, open);
         directoryRoot.append(a);
@@ -230,8 +280,8 @@
     if (modules[index - 1]) {
       const previous = document.createElement("a");
       previous.href = linkTo(modules[index - 1]);
-      previous.innerHTML = '<small>PREVIOUS MODULE</small>&lt; ' +
-        escapeText(modules[index - 1].shortTitle);
+      previous.innerHTML = '<small>PREVIOUS MODULE</small>';
+      previous.append(makeIcon("chevron", "pagination-chevron pagination-chevron-back"), document.createTextNode(modules[index - 1].shortTitle));
       pagination.append(previous);
     } else {
       pagination.append(document.createElement("span"));
@@ -241,8 +291,8 @@
       const next = document.createElement("a");
       next.href = linkTo(modules[index + 1]);
       next.style.textAlign = "right";
-      next.innerHTML = '<small>NEXT MODULE</small>' +
-        escapeText(modules[index + 1].shortTitle) + ' &gt;';
+      next.innerHTML = '<small>NEXT MODULE</small>';
+      next.append(document.createTextNode(modules[index + 1].shortTitle), makeIcon("chevron", "pagination-chevron"));
       pagination.append(next);
     }
 
