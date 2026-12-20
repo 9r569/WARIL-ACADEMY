@@ -52,9 +52,13 @@
     const done = Math.min(completedLessons(moduleId).length, total);
     const percent = total ? Math.round(done / total * 100) : 0;
     $('[data-progress-module="' + moduleId + '"]').forEach(node => {
-      node.querySelector(".progress-count").textContent = done + " of " + total + " lessons complete";
-      node.querySelector(".progress-fill").style.width = percent + "%";
-      node.querySelector(".progress-track").setAttribute("aria-valuenow", String(percent));
+      const count = node.querySelector(".progress-count");
+      const track = node.querySelector(".progress-track");
+      if (count) count.textContent = track ? done + " of " + total + " lessons complete" : done + " lessons completed";
+      if (track) {
+        node.querySelector(".progress-fill").style.width = percent + "%";
+        track.setAttribute("aria-valuenow", String(percent));
+      }
     });
   }
 
@@ -172,12 +176,12 @@
     });
   }
 
-  async function renderDirectory() {
+  function renderDirectory() {
     if (!directoryRoot) return;
     directoryRoot.replaceChildren();
     directoryRoot.classList.add("course-grid");
 
-    for (const item of modules) {
+    modules.forEach(item => {
       const card = document.createElement("a");
       card.className = "course-card";
       card.href = linkTo(item);
@@ -234,7 +238,7 @@
       const bottom = document.createElement("div");
       bottom.className = "course-card-bottom";
       const lessons = document.createElement("span");
-      lessons.textContent = (item.sections || []).length + " lessons";
+      lessons.textContent = "Open course to view lessons";
       const open = document.createElement("span");
       open.className = "course-card-open";
       open.append(makeIcon("chevron", "directory-chevron"));
@@ -243,12 +247,11 @@
       const progressWrap = document.createElement("div");
       progressWrap.className = "course-progress";
       progressWrap.dataset.progressModule = item.id;
-      progressWrap.innerHTML = '<div class="progress-meta"><span class="progress-count"></span></div><div class="progress-track" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-fill"></span></div>';
+      progressWrap.innerHTML = '<div class="progress-meta"><span class="progress-count"></span></div>';
       card.append(artwork, body, progressWrap);
       directoryRoot.append(card);
-      const detail = await loadModuleContent(item);
-      updateProgressDisplay(item.id, (detail.sections || []).length);
-    }
+      updateProgressDisplay(item.id, 0);
+    });
   }
 
   function getLessonIllustration(moduleId, title) {
@@ -663,7 +666,7 @@
       modules = catalogue.modules;
       const currentId = new URLSearchParams(location.search).get("id") || "";
       renderNavigation(currentId);
-      await renderDirectory();
+      renderDirectory();
       await renderModule();
 
       const count = $(".module-count");
