@@ -1,0 +1,857 @@
+{
+  "title": "WARIL Academy Documentation",
+  "version": 1,
+  "modules": [
+    {
+      "id": "introduction",
+      "number": "01",
+      "title": "Introduction to WARIL Language",
+      "shortTitle": "Introduction to WARIL Language",
+      "label": "Start here",
+      "group": "Foundations",
+      "summary": "Understand what WARIL is, the goals behind the language and how to use this Academy.",
+      "introduction": "A beginner-friendly entry point to the WARIL Language project. Learn its purpose, design principles, source-file conventions and the distinction between language design and working implementation.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Introduction to WARIL Language within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "language-overview",
+      "number": "02",
+      "title": "Language Overview",
+      "shortTitle": "Language Overview",
+      "label": "Core",
+      "group": "Foundations",
+      "summary": "Explore the major language concepts and the shape of a WARIL program.",
+      "introduction": "A guided map of the language: declarations, values, expressions, control flow, functions, types and the principles that connect them.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Language Overview within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "language-specification",
+      "number": "03",
+      "title": "Language Specification",
+      "shortTitle": "Language Specification",
+      "label": "Core",
+      "group": "Foundations",
+      "summary": "The formal rules that define valid WARIL source code.",
+      "introduction": "A structured reference for grammar, lexical rules, declarations, expressions, types, statements and compatibility requirements. Only approved specification decisions should be treated as normative.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Language Specification within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "compiler-architecture",
+      "number": "04",
+      "title": "Compiler Architecture",
+      "shortTitle": "Compiler Architecture",
+      "label": "Engineering",
+      "group": "Implementation",
+      "summary": "Understand the planned stages that transform source code into an executable representation.",
+      "introduction": "Explore compiler responsibilities, front-end processing, semantic analysis, intermediate representations, optimization boundaries and diagnostics.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Compiler Architecture within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "runtime-architecture",
+      "number": "05",
+      "title": "Runtime Architecture",
+      "shortTitle": "Runtime Architecture",
+      "label": "Engineering",
+      "group": "Implementation",
+      "summary": "Learn the services responsible for program execution.",
+      "introduction": "This module describes the runtime boundary, core services, resource ownership, host interaction and the relationship between compiled output and execution.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Runtime Architecture within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "execution-virtual-machine",
+      "number": "06",
+      "title": "Execution & Virtual Machine",
+      "shortTitle": "Execution & Virtual Machine",
+      "label": "Engineering",
+      "group": "Implementation",
+      "summary": "Follow the execution model and virtual-machine responsibilities.",
+      "introduction": "Study execution stages, instruction processing, runtime state, call behavior and the responsibilities expected of a WARIL virtual machine.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Execution & Virtual Machine within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "security-architecture",
+      "number": "07",
+      "title": "Security Architecture (WEA-24)",
+      "shortTitle": "Security Architecture",
+      "label": "Security",
+      "group": "Trust & safety",
+      "summary": "Explore the security architecture and its documented control domains.",
+      "introduction": "The WEA-24 security programme organizes security requirements and defensive controls across language tooling, compilation, runtime, platform integration and operations. Approval of a design does not imply implementation or verification.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Security Architecture (WEA-24) within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "standard-library",
+      "number": "08",
+      "title": "Standard Library",
+      "shortTitle": "Standard Library",
+      "label": "Platform",
+      "group": "Ecosystem",
+      "summary": "Understand the role and organization of WARIL's standard library.",
+      "introduction": "A reference structure for reusable capabilities, API conventions, module boundaries, error behavior and compatibility expectations.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Standard Library within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "error-diagnostics",
+      "number": "09",
+      "title": "Error & Diagnostic System",
+      "shortTitle": "Error & Diagnostic System",
+      "label": "Core",
+      "group": "Foundations",
+      "summary": "Learn how errors are classified, reported, propagated and handled.",
+      "introduction": "This module covers diagnostic categories, stable error identity, source context, structured handling, propagation and safe production reporting.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Error & Diagnostic System within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "memory-resources",
+      "number": "10",
+      "title": "Memory & Resource Management",
+      "shortTitle": "Memory & Resource Management",
+      "label": "Engineering",
+      "group": "Implementation",
+      "summary": "Explore memory ownership and lifecycle management.",
+      "introduction": "Study allocation responsibilities, resource lifetimes, cleanup guarantees, limits and the safety requirements around resource access.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Memory & Resource Management within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "async-concurrency",
+      "number": "11",
+      "title": "Async & Concurrency",
+      "shortTitle": "Async & Concurrency",
+      "label": "Engineering",
+      "group": "Implementation",
+      "summary": "Understand asynchronous work and concurrent execution.",
+      "introduction": "A conceptual guide to tasks, scheduling, coordination, cancellation, shared state and error propagation in asynchronous programs.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Async & Concurrency within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "modules-packages",
+      "number": "12",
+      "title": "Modules & Package Management",
+      "shortTitle": "Modules & Package Management",
+      "label": "Platform",
+      "group": "Ecosystem",
+      "summary": "Learn how code is organized, reused and distributed.",
+      "introduction": "This module outlines module boundaries, imports, package identity, dependency resolution, versioning and reproducible builds.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Modules & Package Management within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "developer-tools",
+      "number": "13",
+      "title": "Developer Tools & IDE",
+      "shortTitle": "Developer Tools & IDE",
+      "label": "Tools",
+      "group": "Developer experience",
+      "summary": "Explore the tools that support writing and maintaining WARIL code.",
+      "introduction": "A guide to editor support, language services, formatting, diagnostics, project workflows and developer-tool integration.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Developer Tools & IDE within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "testing-quality",
+      "number": "14",
+      "title": "Testing & Quality Assurance",
+      "shortTitle": "Testing & Quality Assurance",
+      "label": "Tools",
+      "group": "Developer experience",
+      "summary": "Understand how WARIL software and tooling should be verified.",
+      "introduction": "Explore unit and integration testing, suites, benchmarks, fuzzing, lifecycle hooks, quality gates and evidence-based release confidence.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Testing & Quality Assurance within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "host-interface",
+      "number": "15",
+      "title": "Host Interface & Integrations",
+      "shortTitle": "Host Interface & Integrations",
+      "label": "Platform",
+      "group": "Ecosystem",
+      "summary": "Understand how WARIL interacts with host applications and services.",
+      "introduction": "This module describes host boundaries, foreign interfaces, capability exposure, data conversion, lifecycle rules and integration safety.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Host Interface & Integrations within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "networking-distributed",
+      "number": "16",
+      "title": "Networking & Distributed Systems",
+      "shortTitle": "Networking & Distributed Systems",
+      "label": "Platform",
+      "group": "Ecosystem",
+      "summary": "Explore network communication and distributed application concepts.",
+      "introduction": "A structured overview of transport abstractions, protocols, serialization boundaries, resilience, security and distributed execution concerns.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Networking & Distributed Systems within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "platform-portability",
+      "number": "17",
+      "title": "Platform & Portability",
+      "shortTitle": "Platform & Portability",
+      "label": "Platform",
+      "group": "Ecosystem",
+      "summary": "Understand platform support and portability requirements.",
+      "introduction": "Study operating-system boundaries, architecture differences, platform capabilities, compatibility targets and portable implementation practices.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Platform & Portability within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "data-scientific",
+      "number": "18",
+      "title": "Data & Scientific Computing",
+      "shortTitle": "Data & Scientific Computing",
+      "label": "Libraries",
+      "group": "Specialized computing",
+      "summary": "Explore data-oriented and scientific computing capabilities.",
+      "introduction": "A reference for numerical workloads, data structures, scientific operations, precision, performance and interoperability.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Data & Scientific Computing within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "security-governance",
+      "number": "19",
+      "title": "Security Operations & Governance",
+      "shortTitle": "Security Operations & Governance",
+      "label": "Security",
+      "group": "Trust & safety",
+      "summary": "Learn how security is maintained across the project lifecycle.",
+      "introduction": "This module covers security ownership, review processes, vulnerability handling, policy, evidence, release governance and continuous improvement.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Security Operations & Governance within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "performance-optimization",
+      "number": "20",
+      "title": "Performance & Optimization",
+      "shortTitle": "Performance & Optimization",
+      "label": "Engineering",
+      "group": "Implementation",
+      "summary": "Understand how performance should be measured and improved.",
+      "introduction": "Explore measurement discipline, profiling, optimization boundaries, workload characteristics, resource costs and regression prevention.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Performance & Optimization within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "documentation-learning",
+      "number": "21",
+      "title": "Documentation & Learning Center",
+      "shortTitle": "Documentation & Learning Center",
+      "label": "Academy",
+      "group": "Learning",
+      "summary": "Understand the documentation system and learning approach.",
+      "introduction": "This module defines documentation quality, learning pathways, reference conventions, examples, accessibility and maintenance expectations.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Documentation & Learning Center within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "ecosystem-community",
+      "number": "22",
+      "title": "Ecosystem & Community",
+      "shortTitle": "Ecosystem & Community",
+      "label": "Academy",
+      "group": "Learning",
+      "summary": "Explore the wider tools, contributors and resources around WARIL.",
+      "introduction": "A guide to ecosystem structure, contribution pathways, community resources, collaboration and responsible project communication.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Ecosystem & Community within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    },
+    {
+      "id": "implementation-releases",
+      "number": "23",
+      "title": "Implementation & Release Management",
+      "shortTitle": "Implementation & Release Management",
+      "label": "Project",
+      "group": "Governance",
+      "summary": "Follow implementation status, release preparation and project delivery.",
+      "introduction": "This module organizes implementation milestones, verification evidence, release criteria, versioning, change communication and maintenance.",
+      "sections": [
+        {
+          "title": "Purpose and scope",
+          "body": "This section defines the responsibility of Implementation & Release Management within WARIL Academy, the boundaries of this topic and how it relates to the rest of the language project."
+        },
+        {
+          "title": "Core concepts",
+          "body": "Key terms and concepts are introduced here and should be aligned with the approved WARIL master specification before being treated as normative language behavior."
+        },
+        {
+          "title": "Architecture and design",
+          "body": "Architecture material belongs here, including component responsibilities, boundaries, relationships and data flow. Diagrams should be added only when they represent an approved or clearly labelled proposed design."
+        },
+        {
+          "title": "Syntax, APIs and examples",
+          "body": "Examples in this module are explanatory unless explicitly marked as implemented and verified. No example should imply that a compiler, runtime, API or tool is available when it is not."
+        },
+        {
+          "title": "Implementation and verification",
+          "body": "Implementation status, test evidence and known limitations must be recorded separately. A design approval is not proof of implementation, and implementation is not proof of successful verification."
+        },
+        {
+          "title": "Security and compatibility",
+          "body": "Document relevant trust boundaries, failure cases, compatibility expectations and safeguards for this topic. Unspecified behavior must remain explicitly unresolved rather than being guessed."
+        }
+      ],
+      "status": "Documentation in progress"
+    }
+  ]
+}
