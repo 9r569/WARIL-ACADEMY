@@ -130,6 +130,41 @@
       card.className = "course-card";
       card.href = linkTo(item);
 
+      const illustrations = {
+        "introduction": "assets/images/hero/hero-learning.svg",
+        "language-overview": "assets/images/learning/syntax-flow.svg",
+        "language-specification": "assets/images/learning/syntax-flow.svg",
+        "compiler-architecture": "assets/images/learning/compiler-pipeline.svg",
+        "runtime-architecture": "assets/images/learning/runtime-flow.svg",
+        "execution-vm": "assets/images/learning/runtime-flow.svg",
+        "security-architecture": "assets/images/learning/security-layers.svg",
+        "standard-library": "assets/images/learning/memory-model.svg",
+        "error-diagnostic-system": "assets/images/learning/compiler-pipeline.svg",
+        "memory-resource-management": "assets/images/learning/memory-model.svg",
+        "async-concurrency": "assets/images/learning/concurrency-flow.svg",
+        "modules-package-management": "assets/images/learning/syntax-flow.svg",
+        "developer-tools-ide": "assets/images/learning/compiler-pipeline.svg",
+        "testing-quality-assurance": "assets/images/learning/syntax-flow.svg",
+        "host-interface-integrations": "assets/images/learning/network-flow.svg",
+        "networking-distributed-systems": "assets/images/learning/network-flow.svg",
+        "platform-portability": "assets/images/learning/runtime-flow.svg",
+        "data-scientific-computing": "assets/images/learning/memory-model.svg",
+        "security-operations-governance": "assets/images/learning/security-layers.svg",
+        "performance-optimization": "assets/images/learning/compiler-pipeline.svg",
+        "documentation-learning-center": "assets/images/hero/hero-learning.svg",
+        "ecosystem-community": "assets/images/hero/hero-learning.svg",
+        "implementation-release-management": "assets/images/learning/compiler-pipeline.svg"
+      };
+      const artwork = document.createElement("img");
+      artwork.className = "course-card-image";
+      artwork.src = illustrations[item.id] || "assets/images/hero/hero-learning.svg";
+      artwork.alt = item.title + " course illustration";
+      artwork.loading = "lazy";
+      artwork.decoding = "async";
+
+      const body = document.createElement("div");
+      body.className = "course-card-body";
+
       const top = document.createElement("div");
       top.className = "course-card-top";
       const category = document.createElement("span");
@@ -152,7 +187,8 @@
       open.className = "course-card-open";
       open.append(makeIcon("chevron", "directory-chevron"));
       bottom.append(lessons, open);
-      card.append(top, title, summary, bottom);
+      body.append(top, title, summary, bottom);
+      card.append(artwork, body);
       directoryRoot.append(card);
     });
   }
