@@ -895,3 +895,19 @@ body{font-size:18px;line-height:1.75}
   .brand-link small{display:none}
   .brand-link strong{font-size:15px}
 }
+
+
+/* Learner progress */
+.course-progress{margin-top:14px;padding-top:12px;border-top:1px solid #E5E7EB}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#14532D;font-size:15px;font-weight:700}
+.progress-track{height:9px;margin-top:9px;overflow:hidden;border-radius:20px;background:#E5E7EB}
+.progress-fill{display:block;width:0;height:100%;border-radius:20px;background:#15803D;transition:width .2s ease}
+.module-progress{max-width:520px;margin:22px 0 18px;padding:0;border:0}
+.module-progress .progress-meta{font-size:16px}
+.lesson-complete-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:18px;padding:9px 16px;border:1px solid #15803D;border-radius:4px;background:#FFFFFF;color:#14532D;font:700 15px "Manrope",sans-serif;cursor:pointer}
+.lesson-complete-button.is-complete{background:#DCFCE7;color:#14532D}
+@media(max-width:680px){
+  .progress-meta{font-size:14px}
+  .module-progress{margin:18px 0}
+  .lesson-complete-button{width:100%;min-height:46px}
+}
