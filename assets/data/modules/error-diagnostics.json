@@ -1,0 +1,55 @@
+{
+  "id": "error-diagnostics",
+  "introduction": "This module covers diagnostic categories, stable error identity, source context, structured handling, propagation and safe production reporting.",
+  "learningObjectives": [
+    "Explain structured errors, stable codes and error categories.",
+    "Trace error propagation and preserved causes, including asynchronous failures.",
+    "Explain recoverable versus fatal errors and safe production diagnostics."
+  ],
+  "prerequisites": "Understand the Language Specification and basic control flow.",
+  "studyFocus": "Use the approved Part 2.12 error-handling design as the normative source for the recorded error model and preserve its safety requirements.",
+  "sections": [
+    {
+      "title": "Structured error model",
+      "body": "The approved Part 2 error-handling design includes structured error objects and stable error codes so software can inspect failures consistently.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Structured error model\", its relationship to Error & Diagnostic System, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Error categories",
+      "body": "The approved categories include syntax errors, type errors, runtime errors and system errors. Each category should have defined ownership and diagnostic behavior.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Error categories\", its relationship to Error & Diagnostic System, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Handling syntax",
+      "body": "The approved design includes try, multiple typed catch clauses, optional finally and throw. Exact production grammar and catch matching rules must follow the canonical Part 2 specification.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Handling syntax\", its relationship to Error & Diagnostic System, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Propagation and causes",
+      "body": "Error propagation preserves cause information. Async task failures also propagate through the defined error model; do not silently discard causal context.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Propagation and causes\", its relationship to Error & Diagnostic System, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Recoverable and fatal failures",
+      "body": "The specification distinguishes recoverable errors from fatal conditions. Recovery must be permitted only where the runtime and resource state remain valid.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Recoverable and fatal failures\", its relationship to Error & Diagnostic System, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Diagnostics and security",
+      "body": "Developer diagnostics should be useful and structured. Production reporting must avoid leaking secrets, internal memory, sensitive paths or other protected implementation details.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Diagnostics and security\", its relationship to Error & Diagnostic System, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Verification",
+      "body": "Test syntax, type, runtime and system errors; nested causes; multiple catch branches; finally behavior; async propagation; fatal failure boundaries and production redaction.",
+      "anchor": "section-7",
+      "reviewQuestion": "Can you explain the purpose of \"Verification\", its relationship to Error & Diagnostic System, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
