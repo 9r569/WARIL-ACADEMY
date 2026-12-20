@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+<title id="title">WARIL ACADEMY logo</title><desc id="desc">Graduation cap, code brackets, rising arrow and open book above the WARIL ACADEMY wordmark.</desc>
+<defs>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#0878D1"/></linearGradient>
+ <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20384C"/><stop offset="1" stop-color="#101820"/></linearGradient>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M190 170 450 65 710 170 450 275Z" fill="url(#navy)" stroke="#38BDF8" stroke-width="10"/>
+ <path d="M260 190v92q190 115 380 0v-92" fill="#101820" stroke="#38BDF8" stroke-width="8"/>
+ <path d="M710 170v115" stroke="#F59E0B" stroke-width="9"/><circle cx="710" cy="296" r="13" fill="#F59E0B"/><path d="m710 309-18 57h36Z" fill="#F59E0B"/>
+ <g fill="none" stroke="#38BDF8" stroke-width="16"><path d="m345 330-48 38 48 38"/><path d="m555 330 48 38-48 38"/><path d="m470 316-40 106"/></g>
+ <path d="m160 555 145-205 145 205 145-205 145 205" fill="none" stroke="url(#blue)" stroke-width="38" stroke-linecap="square"/>
+ <path d="M120 600q150-65 330 35 180-100 330-35l-32 80q-150-50-298 45-148-95-298-45Z" fill="url(#navy)" stroke="#38BDF8" stroke-width="8"/>
+ <path d="M450 635v90" stroke="#38BDF8" stroke-width="8"/>
+ <path d="M195 535q270 40 495-165" fill="none" stroke="url(#blue)" stroke-width="22"/><path d="m665 360 62-25-15 66" fill="none" stroke="#38BDF8" stroke-width="22"/>
+</g>
+<text x="450" y="790" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="88" font-weight="900" letter-spacing="3" fill="#101820">WARIL</text>
+<text x="450" y="858" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="54" font-weight="800" letter-spacing="5" fill="#168BCB">ACADEMY</text>
+</svg>
