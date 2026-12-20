@@ -1,0 +1,49 @@
+{
+  "id": "introduction",
+  "introduction": "A beginner-friendly entry point to the WARIL Language project. Learn its purpose, design principles, source-file conventions and the distinction between language design and working implementation.",
+  "learningObjectives": [
+    "Explain what WARIL is and what the Academy documents.",
+    "Distinguish an approved language decision from implemented and tested software.",
+    "Recognize the .war source-file convention and the project's current learning path."
+  ],
+  "prerequisites": "No prior WARIL knowledge is required.",
+  "studyFocus": "Start by understanding the project boundaries. WARIL is a language project; this Academy records design decisions and evidence, but does not imply that every component is already executable.",
+  "sections": [
+    {
+      "title": "What WARIL is",
+      "body": "WARIL is a programming-language project with a dedicated language design, engineering architecture and learning programme. Its Academy is the technical reference for the project, not a claim that every planned component is already available as a working tool.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"What WARIL is\", its relationship to Introduction to WARIL Language, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Project goals",
+      "body": "The recorded design direction prioritizes readable, beginner-friendly syntax and a coherent engineering foundation. Language decisions should be easy to read, explicit about behavior and consistent across the specification.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Project goals\", its relationship to Introduction to WARIL Language, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Source files and conventions",
+      "body": "The approved source-file extension is .war. The initial language syntax is English-only; Swahili-language syntax has been deferred. Keywords are lowercase. Braces {} delimit blocks.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Source files and conventions\", its relationship to Introduction to WARIL Language, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "How to read this Academy",
+      "body": "Treat approved decisions as normative only within their approved scope. Treat proposals as drafts. Treat implementation and testing as separate evidence categories. An approved specification does not prove a feature exists in an executable compiler.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"How to read this Academy\", its relationship to Introduction to WARIL Language, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Learning path",
+      "body": "Start with the overview, then study the formal specification. Continue into compiler, runtime and execution architecture before exploring security, libraries, tools and platform topics.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Learning path\", its relationship to Introduction to WARIL Language, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Project status discipline",
+      "body": "Every page should distinguish Approved design, Draft or Planned work, Implemented functionality and Tested behavior. Never infer one status from another.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Project status discipline\", its relationship to Introduction to WARIL Language, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
