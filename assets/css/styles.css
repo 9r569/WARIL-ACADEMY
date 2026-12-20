@@ -285,7 +285,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 .header-nav .header-cta,.primary-button{
   background:#15803D;color:#FFFFFF;
 }
-.header-nav .header-cta:hover,.primary-button:hover{background:#166534;color:#FFFFFF}
+.header-nav .header-cta:hover,.primary-button:hover{background:#15803D;color:#FFFFFF}
 .search-trigger{border:1px solid #8AAE94;color:#222222}
 .search-trigger>span:first-child,.search-input-row>span{color:#15803D}
 .search-trigger kbd,.search-input-row kbd{font-size:14px !important;color:#222222}
@@ -352,7 +352,7 @@ span:not(.visually-hidden){opacity:1}
   body{font-size:17px}
   .site-header{padding:0 14px}
   .brand-link strong{font-size:16px}
-  .brand-link small{font-size:14px}
+  .brand-link small{font-size:16px}
   .reading-inner,.home-content{padding:27px 21px}
   .welcome-section h1{font-size:clamp(36px,9vw,48px)}
   .welcome-copy,.module-summary{font-size:17px}
@@ -368,7 +368,11 @@ span:not(.visually-hidden){opacity:1}
 }
 @media(max-width:390px){
   .brand-link strong{font-size:14px}
-  .brand-link small{font-size:14px}
+  .brand-link small{font-size:16px}
   .reading-inner,.home-content{padding-left:17px;padding-right:17px}
   .welcome-section h1{font-size:35px}
 }
+
+/* Final readability guard: supporting labels must remain comfortably legible */
+small:not(.visually-hidden),kbd,.brand-link small{font-size:16px !important;color:#222222}
+@media(max-width:760px){.brand-link small{font-size:16px !important}}
