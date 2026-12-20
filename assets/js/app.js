@@ -157,6 +157,23 @@
     });
   }
 
+  function getLessonIllustration(moduleId, title) {
+    const key = (title || "").toLowerCase();
+    const maps = [
+      ["language-overview", "syntax-flow.svg", "declarations|types|expressions|operators|blocks|naming|principles"],
+      ["language-specification", "syntax-flow.svg", "lexical|bindings|numeric|operator|output|testing|grammar"],
+      ["compiler-architecture", "compiler-pipeline.svg", "compiler|front-end|intermediate|optimization|diagnostics|verification"],
+      ["runtime-architecture", "runtime-flow.svg", "runtime|lifecycle|execution|services"],
+      ["execution-vm", "runtime-flow.svg", "execution|virtual machine|instruction|process"],
+      ["security-architecture", "security-layers.svg", "security|integrity|isolation|resource|device|audit|protection"],
+      ["memory-resource-management", "memory-model.svg", "memory|resource|allocation|ownership|lifetime|cleanup"],
+      ["async-concurrency", "concurrency-flow.svg", "async|concurr|task|parallel|synchron"],
+      ["networking-distributed-systems", "network-flow.svg", "network|request|response|distributed|protocol"]
+    ];
+    const match = maps.find(([id, file, terms]) => id === moduleId && new RegExp(terms, "i").test(key));
+    return match ? "assets/images/learning/" + match[1] : "";
+  }
+
   function renderModule() {
     if (!moduleRoot) return;
     const id = new URLSearchParams(location.search).get("id") || "introduction";
@@ -232,6 +249,20 @@
       const paragraph = document.createElement("p");
       paragraph.textContent = section.body;
       body.append(paragraph);
+      const illustrationPath = getLessonIllustration(item.id, section.title);
+      if (illustrationPath) {
+        const figure = document.createElement("figure");
+        figure.className = "lesson-illustration";
+        const image = document.createElement("img");
+        image.src = illustrationPath;
+        image.alt = "Learning diagram: " + section.title;
+        image.loading = "lazy";
+        image.decoding = "async";
+        const caption = document.createElement("figcaption");
+        caption.textContent = "Learning diagram · Conceptual illustration to support this lesson.";
+        figure.append(image, caption);
+        body.append(figure);
+      }
       if (section.reviewQuestion) {
         const review = document.createElement("div");
         review.className = "lesson-review";
