@@ -1,0 +1,49 @@
+{
+  "id": "runtime-architecture",
+  "introduction": "This module describes the runtime boundary, core services, resource ownership, host interaction and the relationship between compiled output and execution.",
+  "learningObjectives": [
+    "Explain why a language runtime is needed and where it sits relative to the compiler.",
+    "Identify runtime responsibilities for execution, errors, resources and host boundaries.",
+    "Describe what evidence is required before claiming a runtime feature exists."
+  ],
+  "prerequisites": "Understand the compiler's role and the distinction between compiled output and execution.",
+  "studyFocus": "Explain the runtime as a set of responsibilities and contracts. Do not invent component names, bytecode formats, scheduler rules or public APIs.",
+  "sections": [
+    {
+      "title": "Runtime responsibilities",
+      "body": "The runtime is the execution support layer for compiled WARIL programs. Its exact component inventory, public interfaces and lifecycle guarantees require the approved runtime architecture document.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Runtime responsibilities\", its relationship to Runtime Architecture, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Runtime and compiler boundary",
+      "body": "Document the compiler output/runtime input contract, validation guarantees and version compatibility. Do not assume a particular bytecode or IR format without the specification.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Runtime and compiler boundary\", its relationship to Runtime Architecture, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Execution state",
+      "body": "Runtime state includes the resources and values required while a program executes. The exact representation, isolation and lifetime rules must be specified by the runtime design.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Execution state\", its relationship to Runtime Architecture, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Errors and failures",
+      "body": "Runtime failures belong to the structured error model. Preserve stable codes, causes and async propagation. Distinguish recoverable failures from fatal conditions according to the approved error specification.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Errors and failures\", its relationship to Runtime Architecture, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Resource governance",
+      "body": "Runtime resource use must respect the approved memory, resource-limit and security controls. Exact quotas, scheduling rules and cleanup semantics are not to be guessed.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Resource governance\", its relationship to Runtime Architecture, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Implementation status",
+      "body": "A runtime architecture being approved does not mean the runtime has been implemented or tested. Link only verified builds and test evidence.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Implementation status\", its relationship to Runtime Architecture, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
