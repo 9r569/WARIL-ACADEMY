@@ -123,201 +123,155 @@
   function renderDirectory() {
     if (!directoryRoot) return;
     directoryRoot.replaceChildren();
+    directoryRoot.classList.add("course-grid");
 
-    const groups = new Map();
     modules.forEach(item => {
-      if (!groups.has(item.group)) groups.set(item.group, []);
-      groups.get(item.group).push(item);
-    });
+      const card = document.createElement("a");
+      card.className = "course-card";
+      card.href = linkTo(item);
 
-    groups.forEach((items, group) => {
-      const heading = document.createElement("h3");
-      heading.className = "directory-group-title";
-      heading.textContent = group;
-      directoryRoot.append(heading);
+      const top = document.createElement("div");
+      top.className = "course-card-top";
+      const category = document.createElement("span");
+      category.className = "course-category";
+      category.textContent = item.group;
+      const number = document.createElement("span");
+      number.className = "course-number";
+      number.textContent = "MODULE " + item.number;
+      top.append(category, number);
 
-      items.forEach(item => {
-        const a = document.createElement("a");
-        a.className = "directory-item";
-        a.href = linkTo(item);
-
-        const number = document.createElement("span");
-        number.className = "directory-number";
-        number.textContent = item.number;
-
-        const copy = document.createElement("span");
-        copy.className = "directory-copy";
-
-        const title = document.createElement("strong");
-        title.textContent = item.title;
-
-        const summary = document.createElement("span");
-        summary.textContent = item.summary;
-
-        copy.append(title, summary);
-
-        const open = document.createElement("span");
-        open.className = "directory-open";
-        open.setAttribute("aria-hidden", "true");
-        open.append(makeIcon("chevron", "directory-chevron"));
-
-        a.append(number, copy, open);
-        directoryRoot.append(a);
-      });
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+      const summary = document.createElement("p");
+      summary.textContent = item.summary;
+      const bottom = document.createElement("div");
+      bottom.className = "course-card-bottom";
+      const lessons = document.createElement("span");
+      lessons.textContent = (item.sections || []).length + " lessons";
+      const open = document.createElement("span");
+      open.className = "course-card-open";
+      open.append(makeIcon("chevron", "directory-chevron"));
+      bottom.append(lessons, open);
+      card.append(top, title, summary, bottom);
+      directoryRoot.append(card);
     });
   }
 
   function renderModule() {
     if (!moduleRoot) return;
-
     const id = new URLSearchParams(location.search).get("id") || "introduction";
     const index = modules.findIndex(item => item.id === id);
     const item = modules[index];
 
     if (!item) {
-      const error = document.createElement("section");
-      error.className = "module-hero";
-      error.innerHTML =
-        '<div class="module-label">DOCUMENTATION</div><h1>Module not found</h1>' +
-        '<p class="module-summary">The requested module could not be found. Return to the Academy documentation library.</p>' +
-        '<p><a class="primary-button" href="index.html">Back to documentation</a></p>';
-      moduleRoot.replaceChildren(error);
-      document.title = "Module not found | WARIL Academy";
+      moduleRoot.innerHTML = '<section class="course-hero"><h1>Course not found</h1><p>Choose a course from the Academy catalogue.</p><a class="primary-button" href="index.html">Browse courses</a></section>';
+      document.title = "Course not found | WARIL Academy";
       return;
     }
 
     document.title = item.title + " | WARIL Academy";
-
     const fragment = document.createDocumentFragment();
 
     const breadcrumb = document.createElement("div");
     breadcrumb.className = "breadcrumbs";
-    breadcrumb.innerHTML =
-      '<a href="index.html">WARIL ACADEMY</a><span>/</span><span>MODULE ' +
-      escapeText(item.number) + '</span>';
+    breadcrumb.innerHTML = '<a href="index.html">WARIL ACADEMY</a><span>/</span><a href="index.html#module-directory">COURSES</a><span>/</span><span>MODULE ' + escapeText(item.number) + '</span>';
 
     const hero = document.createElement("section");
-    hero.className = "module-hero";
-    hero.innerHTML =
-      '<div class="module-label">' + escapeText(item.label) + '</div>' +
-      '<h1>' + escapeText(item.title) + '</h1>' +
-      '<p class="module-summary">' + escapeText(item.summary) + '</p>' +
-      '<div class="module-meta"><span>Module ' + escapeText(item.number) +
-      ' of ' + modules.length + '</span><span>' + escapeText(item.group) +
-      '</span><span class="status-label">' + escapeText(item.status) + '</span></div>';
+    hero.className = "course-hero";
+    hero.innerHTML = '<div class="course-category">' + escapeText(item.group) + ' · MODULE ' + escapeText(item.number) + '</div>' +
+      '<h1>' + escapeText(item.title) + '</h1><p class="course-description">' + escapeText(item.summary) + '</p>' +
+      '<div class="course-stats"><span>' + (item.sections || []).length + ' lessons</span><span>' + escapeText(item.status) + '</span></div>' +
+      '<a class="primary-button" href="#course-lessons">Start learning</a>';
 
-    const intro = document.createElement("section");
-    intro.className = "module-intro";
-    intro.id = "introduction";
-    intro.innerHTML = '<h2>Introduction</h2><p>' + escapeText(item.introduction) + '</p>';
+    const overview = document.createElement("section");
+    overview.className = "course-overview";
+    overview.innerHTML = '<h2>About this course</h2><p>' + escapeText(item.introduction) + '</p>';
 
-    const notice = document.createElement("aside");
-    notice.className = "accuracy-note";
-    notice.innerHTML =
-      '<strong>Documentation status and accuracy</strong>' +
-      '<p>Approved design, implemented functionality and tested behavior are different states. ' +
-      'Treat examples as illustrative unless they are explicitly marked and verified as executable. ' +
-      'Normative technical details must be traced to the approved WARIL source specification.</p>';
-
-    fragment.append(breadcrumb, hero, intro, notice);
-
-    if (Array.isArray(item.learningObjectives) && item.learningObjectives.length) {
-      const objectives = document.createElement("section");
-      objectives.className = "learning-objectives";
-      const heading = document.createElement("h2");
-      heading.textContent = "What you will learn";
-      const list = document.createElement("ul");
-      item.learningObjectives.forEach(objective => {
-        const li = document.createElement("li");
-        li.textContent = objective;
-        list.append(li);
-      });
-      objectives.append(heading, list);
-      fragment.append(objectives);
-    }
-
-    const guide = document.createElement("section");
-    guide.className = "module-guide";
-    const prerequisite = document.createElement("p");
-    const prerequisiteLabel = document.createElement("strong");
-    prerequisiteLabel.textContent = "Prerequisites: ";
-    prerequisite.append(prerequisiteLabel, document.createTextNode(item.prerequisites || "No prerequisite specified."));
-    const focus = document.createElement("p");
-    const focusLabel = document.createElement("strong");
-    focusLabel.textContent = "Study focus: ";
-    focus.append(focusLabel, document.createTextNode(item.studyFocus || ""));
-    guide.append(prerequisite, focus);
-    fragment.append(guide);
-
-    (item.sections || []).forEach((section, sectionIndex) => {
-      const article = document.createElement("section");
-      article.className = "module-section";
-      article.id = section.anchor || "section-" + (sectionIndex + 1);
-
-      const h2 = document.createElement("h2");
-      h2.textContent = section.title;
-
-      const p = document.createElement("p");
-      p.textContent = section.body;
-
-      article.append(h2, p);
-
-      if (section.reviewQuestion) {
-        const review = document.createElement("p");
-        review.className = "review-question";
-        const label = document.createElement("strong");
-        label.textContent = "Check your understanding: ";
-        review.append(label, document.createTextNode(section.reviewQuestion));
-        article.append(review);
-      }
-      fragment.append(article);
+    const outcomes = document.createElement("section");
+    outcomes.className = "course-outcomes";
+    outcomes.innerHTML = '<h2>What you will learn</h2>';
+    const outcomeList = document.createElement("ul");
+    (item.learningObjectives || []).forEach(value => {
+      const li = document.createElement("li");
+      li.textContent = value;
+      outcomeList.append(li);
     });
+    outcomes.append(outcomeList);
+
+    const courseInfo = document.createElement("div");
+    courseInfo.className = "course-info";
+    courseInfo.innerHTML = '<p><strong>Prerequisites:</strong> ' + escapeText(item.prerequisites || "No prerequisite specified.") + '</p>' +
+      '<p><strong>Study focus:</strong> ' + escapeText(item.studyFocus || "") + '</p>';
+
+    const lessons = document.createElement("section");
+    lessons.className = "course-lessons";
+    lessons.id = "course-lessons";
+    const lessonHeading = document.createElement("div");
+    lessonHeading.className = "course-lessons-heading";
+    lessonHeading.innerHTML = '<div><span class="section-kicker">COURSE CURRICULUM</span><h2>Course Lessons</h2></div><span class="lesson-total">' + (item.sections || []).length + ' LESSONS</span>';
+    lessons.append(lessonHeading);
+
+    (item.sections || []).forEach((section, lessonIndex) => {
+      const lesson = document.createElement("article");
+      lesson.className = "course-lesson";
+      lesson.id = section.anchor || "section-" + (lessonIndex + 1);
+
+      const lessonLink = document.createElement("a");
+      lessonLink.className = "lesson-row";
+      lessonLink.href = "#" + lesson.id;
+      const lessonNo = document.createElement("span");
+      lessonNo.className = "lesson-number";
+      lessonNo.textContent = "LESSON " + String(lessonIndex + 1).padStart(2, "0");
+      const lessonTitle = document.createElement("strong");
+      lessonTitle.textContent = section.title;
+      const lessonIcon = makeIcon("chevron", "lesson-chevron");
+      lessonLink.append(lessonNo, lessonTitle, lessonIcon);
+
+      const body = document.createElement("div");
+      body.className = "lesson-content";
+      const paragraph = document.createElement("p");
+      paragraph.textContent = section.body;
+      body.append(paragraph);
+      if (section.reviewQuestion) {
+        const review = document.createElement("div");
+        review.className = "lesson-review";
+        const label = document.createElement("strong");
+        label.textContent = "Check your understanding";
+        const question = document.createElement("p");
+        question.textContent = section.reviewQuestion;
+        review.append(label, question);
+        body.append(review);
+      }
+      lesson.append(lessonLink, body);
+      lessons.append(lesson);
+    });
+
+    const accuracy = document.createElement("aside");
+    accuracy.className = "accuracy-note";
+    accuracy.innerHTML = '<strong>Content and implementation status</strong><p>Approved design, implemented functionality and tested behavior are different states. Examples are illustrative unless explicitly verified as executable.</p>';
 
     const pagination = document.createElement("nav");
     pagination.className = "module-pagination";
-    pagination.setAttribute("aria-label", "Module navigation");
-
+    pagination.setAttribute("aria-label", "Course navigation");
     if (modules[index - 1]) {
       const previous = document.createElement("a");
       previous.href = linkTo(modules[index - 1]);
-      previous.innerHTML = '<small>PREVIOUS MODULE</small>';
+      previous.innerHTML = '<small>PREVIOUS COURSE</small>';
       previous.append(makeIcon("chevron", "pagination-chevron pagination-chevron-back"), document.createTextNode(modules[index - 1].shortTitle));
       pagination.append(previous);
-    } else {
-      pagination.append(document.createElement("span"));
-    }
-
+    } else pagination.append(document.createElement("span"));
     if (modules[index + 1]) {
       const next = document.createElement("a");
       next.href = linkTo(modules[index + 1]);
       next.style.textAlign = "right";
-      next.innerHTML = '<small>NEXT MODULE</small>';
+      next.innerHTML = '<small>NEXT COURSE</small>';
       next.append(document.createTextNode(modules[index + 1].shortTitle), makeIcon("chevron", "pagination-chevron"));
       pagination.append(next);
     }
 
-    fragment.append(pagination);
+    fragment.append(breadcrumb, hero, overview, outcomes, courseInfo, lessons, accuracy, pagination);
     moduleRoot.replaceChildren(fragment);
-
-    if (tocRoot) {
-      tocRoot.replaceChildren();
-
-      const tocItems = [
-        ["Introduction", "introduction"],
-        ...(item.sections || []).map((section, i) => [
-          section.title,
-          section.anchor || "section-" + (i + 1)
-        ])
-      ];
-
-      tocItems.forEach(([label, target], i) => {
-        const a = document.createElement("a");
-        a.className = "toc-link" + (i === 0 ? " active" : "");
-        a.href = "#" + target;
-        a.textContent = label;
-        tocRoot.append(a);
-      });
-    }
+    if (tocRoot) tocRoot.replaceChildren();
   }
 
   function collectSearchEntries() {
