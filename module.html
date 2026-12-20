@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Technical documentation for the WARIL Language project.">
+  <title>Module | WARIL Academy</title>
+  <link rel="icon" href="assets/images/waril-academy-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-brand">
+      <button class="menu-button" id="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a class="brand-link" href="index.html">
+        <img src="assets/images/waril-academy-logo.svg" alt="" class="brand-logo">
+        <span><strong>WARIL ACADEMY</strong><small>One Language. Every Technology.</small></span>
+      </a>
+    </div>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="index.html">Documentation</a>
+      <a href="index.html#language">Language</a>
+      <a href="index.html#about">About</a>
+      <a class="header-cta" href="module.html?id=introduction">Get Started</a>
+    </nav>
+    <button class="search-trigger" id="search-trigger" aria-label="Search documentation"><span aria-hidden="true">⌕</span><span>Search documentation</span><kbd>Ctrl K</kbd></button>
+  </header>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation modules">
+      <div class="sidebar-inner">
+        <div class="side-heading">LEARN WARIL</div>
+        <div id="module-navigation"><p class="loading-text">Loading modules...</p></div>
+      </div>
+      <div class="sidebar-bottom">WARIL Academy <span>Documentation</span></div>
+    </aside>
+    <main class="reading-area" id="main-content">
+      <div class="reading-inner" id="module-content">
+        <p class="loading-text">Loading module...</p>
+      </div>
+      <footer class="site-footer"><a href="index.html">WARIL ACADEMY</a><span>One Language. Every Technology.</span><a href="https://github.com/9r569/WARIL-ACADEMY" target="_blank" rel="noreferrer">Source on GitHub</a></footer>
+    </main>
+    <aside class="page-toc" aria-label="On this page"><div class="toc-heading">ON THIS PAGE</div><nav id="page-toc-links"></nav></aside>
+  </div>
+  <div class="search-overlay" id="search-overlay" hidden>
+    <section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="search-input-row"><span>⌕</span><input id="search-input" type="search" placeholder="Search modules and topics..." autocomplete="off"><kbd>ESC</kbd></div>
+      <h2 id="search-title" class="visually-hidden">Search WARIL Academy</h2>
+      <div class="search-results" id="search-results"><p>Type to search all 23 modules.</p></div>
+      <div class="search-help">Use ↑ and ↓ to navigate <span>Enter to open</span></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
