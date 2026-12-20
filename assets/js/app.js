@@ -88,7 +88,7 @@
         const open = document.createElement("span");
         open.className = "directory-open";
         open.setAttribute("aria-hidden","true");
-        open.textContent = "›";
+        open.textContent = ">";
         a.append(number,copy,open);
         directoryRoot.append(a);
       });
@@ -138,7 +138,7 @@
     if (modules[index-1]) {
       const previous = document.createElement("a");
       previous.href = linkTo(modules[index-1]);
-      previous.innerHTML = '<small>PREVIOUS MODULE</small>‹ ' + escapeText(modules[index-1].shortTitle);
+      previous.innerHTML = '<small>PREVIOUS MODULE</small>< ' + escapeText(modules[index-1].shortTitle);
       pagination.append(previous);
     } else {
       const spacer = document.createElement("span");
@@ -148,7 +148,7 @@
       const next = document.createElement("a");
       next.href = linkTo(modules[index+1]);
       next.style.textAlign = "right";
-      next.innerHTML = '<small>NEXT MODULE</small>' + escapeText(modules[index+1].shortTitle) + ' ›';
+      next.innerHTML = '<small>NEXT MODULE</small>' + escapeText(modules[index+1].shortTitle) + ' >';
       pagination.append(next);
     }
     fragment.append(pagination);
