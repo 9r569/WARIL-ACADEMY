@@ -21,7 +21,7 @@ WARIL Academy is the learning and technical documentation space for the WARIL La
 
 ## Important documentation accuracy rule
 
-The module pages provide a navigable documentation structure. Their section framework is a content foundation, not a substitute for the approved WARIL master specification. Populate normative syntax, architecture diagrams, API behavior, examples and test evidence only from approved source material.
+The 23 module pages now contain curated reference material and 145 topic sections based on the approved project decisions available to this documentation build. Areas for which the canonical master specification is not available are explicitly identified as requiring source verification; they are not filled with invented syntax, APIs, architecture internals or implementation claims.
 
 An approved design is not the same as an implemented feature. Implementation is not the same as successful testing. Every technical claim must carry an accurate status.
 
