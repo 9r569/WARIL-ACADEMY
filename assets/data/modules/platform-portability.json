@@ -1,0 +1,49 @@
+{
+  "id": "platform-portability",
+  "introduction": "Study operating-system boundaries, architecture differences, platform capabilities, compatibility targets and portable implementation practices.",
+  "learningObjectives": [
+    "Explain why operating systems and processor architectures affect language tooling.",
+    "Distinguish source, binary, runtime and package compatibility.",
+    "Describe the evidence needed to claim a platform is supported."
+  ],
+  "prerequisites": "Understand compiler, runtime and host-platform boundaries.",
+  "studyFocus": "A target is supported only when the project defines it and reproducible build/test evidence exists.",
+  "sections": [
+    {
+      "title": "Portability goals",
+      "body": "This module documents the platforms and environments WARIL intends to support. An approved support matrix is required before naming platforms as officially supported.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Portability goals\", its relationship to Platform & Portability, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Operating-system boundaries",
+      "body": "Filesystem, process, environment, clock and device behavior vary by host. These differences belong behind documented interfaces and capability checks.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Operating-system boundaries\", its relationship to Platform & Portability, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Architecture differences",
+      "body": "CPU architecture, endianness, alignment and instruction support can affect compiler and runtime implementation. Exact supported targets need an implementation matrix.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Architecture differences\", its relationship to Platform & Portability, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Compatibility",
+      "body": "Define source, binary, runtime and package compatibility independently. Do not use the word portable as a substitute for tested platform coverage.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Compatibility\", its relationship to Platform & Portability, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Security",
+      "body": "Platform-specific privileges and hardware access must follow WEA-24 security controls and explicit host capability policy.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Security\", its relationship to Platform & Portability, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Verification",
+      "body": "Record OS, architecture, toolchain, build identifier and test coverage for every claimed target.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Verification\", its relationship to Platform & Portability, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
