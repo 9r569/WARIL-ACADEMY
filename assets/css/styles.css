@@ -891,3 +891,7 @@ body{font-size:18px;line-height:1.75}
   .header-nav a,.header-nav .header-cta{font-size:13px}
   .reading-inner,.home-content{width:calc(100% - 24px)}
 }
+@media(max-width:360px){
+  .brand-link small{display:none}
+  .brand-link strong{font-size:15px}
+}
