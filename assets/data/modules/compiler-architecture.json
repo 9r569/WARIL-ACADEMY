@@ -1,0 +1,49 @@
+{
+  "id": "compiler-architecture",
+  "introduction": "Explore compiler responsibilities, front-end processing, semantic analysis, intermediate representations, optimization boundaries and diagnostics.",
+  "learningObjectives": [
+    "Explain the compiler's role in transforming source code while preserving language meaning.",
+    "Identify front-end, semantic-analysis, intermediate-representation and diagnostic responsibilities.",
+    "Distinguish proposed compiler architecture from verified implementation."
+  ],
+  "prerequisites": "Understand the Language Specification and basic compiler concepts.",
+  "studyFocus": "Explain each compiler stage through its inputs, outputs, invariants and failure modes. The exact WARIL pipeline remains dependent on the canonical compiler architecture.",
+  "sections": [
+    {
+      "title": "Compiler responsibility",
+      "body": "The compiler architecture must define how .war source is validated and transformed. The complete compiler stage sequence and data contracts are not established by the approved details currently available to this Academy.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Compiler responsibility\", its relationship to Compiler Architecture, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Front-end concerns",
+      "body": "A compiler front end normally has to define source reading, lexical analysis, parsing and semantic validation. Document exact WARIL behavior, error recovery and stage boundaries only when backed by the compiler specification.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Front-end concerns\", its relationship to Compiler Architecture, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Intermediate representation",
+      "body": "The project has an approved security architecture area covering compiler and intermediate-representation integrity. The exact IR schema, instruction set and lowering pipeline must be sourced from the compiler design.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Intermediate representation\", its relationship to Compiler Architecture, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Optimization boundaries",
+      "body": "Optimization must preserve language semantics and the guarantees of the security design. No optimization pass list or performance claim should be published without implementation or specification evidence.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Optimization boundaries\", its relationship to Compiler Architecture, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Diagnostics",
+      "body": "Compiler diagnostics should map to the project's structured error model and stable error-code policy. Preserve causes and useful source context while avoiding sensitive production details.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Diagnostics\", its relationship to Compiler Architecture, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Verification",
+      "body": "Compiler tests should cover valid programs, invalid syntax, type errors, malformed input, resource exhaustion and security invariants. Actual compiler availability and test results must be recorded separately.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Verification\", its relationship to Compiler Architecture, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
