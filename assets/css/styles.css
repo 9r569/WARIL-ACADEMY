@@ -7,8 +7,8 @@
   --muted:#454545;
   --soft:#777777;
   --line:#E7E7E7;
-  --mono:"JetBrains Mono",monospace;
-  --sans:"Manrope",Arial,Helvetica,sans-serif;
+  --mono:Consolas,"Courier New",monospace;
+  --sans:Arial,Helvetica,sans-serif;
   --header-height:82px;
   --sidebar-width:286px;
   --toc-width:218px;
@@ -176,3 +176,53 @@ button{color:inherit}
 }
 @media(max-width:390px){.site-header{padding:0 10px}.brand-link strong{font-size:11px}.brand-link small{font-size:8px}.reading-inner,.home-content{padding-left:16px;padding-right:16px}.welcome-section h1{font-size:33px}.primary-button{font-size:13px;padding:0 14px}.welcome-meta{display:grid;gap:6px}.welcome-meta span+span:before{margin-right:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Learning-first documentation typography */
+body,.site-header,.module-nav-link,.directory-item,.toc-link,
+.module-hero,.module-intro,.module-section,.learning-objectives,.module-guide {
+  font-family:Arial,Helvetica,sans-serif;
+}
+.module-intro p,.module-section p,.learning-objectives li,.module-guide p {
+  font-size:16px;
+  line-height:1.85;
+  color:#222222;
+}
+.module-section h2,.module-intro h2,.learning-objectives h2 {
+  font-family:Arial,Helvetica,sans-serif;
+  font-weight:700;
+  line-height:1.35;
+}
+.learning-objectives {
+  margin:22px 0 28px;
+  padding:20px 22px;
+  border-left:3px solid var(--turquoise);
+  background:#FFFFFF;
+}
+.learning-objectives h2 { margin:0 0 10px; font-size:20px; }
+.learning-objectives ul { margin:0; padding-left:22px; }
+.learning-objectives li { margin:7px 0; }
+.module-guide {
+  margin:18px 0 28px;
+  padding:16px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.module-guide p { margin:5px 0; font-size:14px; color:#333333; }
+.module-guide strong,.review-question strong { color:#000000; }
+.review-question {
+  margin:14px 0 0 !important;
+  padding:11px 14px;
+  border-left:2px solid var(--pink);
+  background:#FFFFFF;
+  color:#333333 !important;
+  font-size:14px !important;
+}
+code,pre,kbd { font-family:Consolas,"Courier New",monospace; }
+code { font-size:.94em; }
+@media(max-width:760px) {
+  .module-intro p,.module-section p,.learning-objectives li {
+    font-size:16px;
+    line-height:1.8;
+  }
+  .learning-objectives { padding:16px; }
+}
