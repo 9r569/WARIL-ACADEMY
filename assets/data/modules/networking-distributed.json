@@ -1,0 +1,49 @@
+{
+  "id": "networking-distributed",
+  "introduction": "A structured overview of transport abstractions, protocols, serialization boundaries, resilience, security and distributed execution concerns.",
+  "learningObjectives": [
+    "Explain the concerns involved in networked and distributed applications.",
+    "Identify protocol, serialization, timeout, retry and delivery guarantees that APIs must define.",
+    "Avoid claiming support for a network API without an implementation and evidence."
+  ],
+  "prerequisites": "Basic programming, API and host-interface concepts are recommended.",
+  "studyFocus": "Describe the engineering concerns without claiming that a particular transport, protocol or serialization library ships with WARIL.",
+  "sections": [
+    {
+      "title": "Scope",
+      "body": "This module is a documentation area for network communication and distributed application concerns. It does not imply that WARIL already ships a networking library.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Scope\", its relationship to Networking & Distributed Systems, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Transport and protocols",
+      "body": "Supported transports, protocol APIs and connection lifecycle must be sourced from a standard-library or networking specification.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Transport and protocols\", its relationship to Networking & Distributed Systems, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Serialization",
+      "body": "Serialization requires explicit data formats, compatibility rules, validation and safe parsing behavior. No default wire format is assumed.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Serialization\", its relationship to Networking & Distributed Systems, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Resilience",
+      "body": "Timeouts, retries, backoff, idempotency and failure handling must be defined at the API level. Avoid generic retry behavior that could duplicate side effects.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Resilience\", its relationship to Networking & Distributed Systems, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Security",
+      "body": "Network integrations should use authenticated and protected channels where required, validate remote input and avoid exposing credentials in diagnostics.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Security\", its relationship to Networking & Distributed Systems, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Distributed behavior",
+      "body": "Consistency, ordering, delivery guarantees and coordination semantics must be explicit for each distributed API. Do not claim exactly-once behavior without proof.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Distributed behavior\", its relationship to Networking & Distributed Systems, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
