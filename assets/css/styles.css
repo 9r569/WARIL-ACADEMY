@@ -376,3 +376,44 @@ span:not(.visually-hidden){opacity:1}
 /* Final readability guard: supporting labels must remain comfortably legible */
 small:not(.visually-hidden),kbd,.brand-link small{font-size:16px !important;color:#222222}
 @media(max-width:760px){.brand-link small{font-size:16px !important}}
+
+
+/* Navigation refinement: clear hierarchy, real SVG icons and predictable disclosure */
+.ui-icon{width:22px;height:22px;display:block;flex:0 0 auto}
+.nav-group{margin:0 0 12px}
+.nav-group-toggle{
+  width:100%;min-height:48px;display:flex;align-items:center;gap:12px;
+  padding:10px 12px;border:0;border-radius:6px;background:#FFFFFF;
+  color:#14532D;text-align:left;font:700 17px/1.35 Arial,Helvetica,sans-serif;cursor:pointer
+}
+.nav-group-toggle:hover{background:#FFFFFF}
+.nav-group-icon{width:21px;height:21px;flex:0 0 21px}
+.nav-group-label{flex:1;min-width:0}
+.nav-group-count{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;padding:0 7px;border-radius:14px;background:#E8F5EC;color:#14532D;font-size:16px;font-weight:700}
+.nav-chevron{width:20px;height:20px;transition:transform .18s ease}
+.nav-group-toggle[aria-expanded="true"] .nav-chevron{transform:rotate(90deg)}
+.nav-group-items{padding:4px 0 8px 10px}
+.nav-group-items[hidden]{display:none}
+.module-nav-link{
+  min-height:46px;align-items:center;gap:12px;padding:9px 10px;
+  border-left:3px solid transparent;border-radius:4px;font-size:16px;line-height:1.45
+}
+.module-nav-link .nav-number{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;
+  min-height:30px;padding:0 4px;border-radius:4px;background:#F3F4F3;
+  color:#14532D;font:700 15px Arial,Helvetica,sans-serif
+}
+.module-nav-link.active{background:#EAF6ED;border-left-color:#15803D;color:#14532D}
+.module-nav-link.active .nav-number{background:#15803D;color:#FFFFFF}
+.nav-link-label{min-width:0}
+.directory-chevron{width:22px;height:22px;color:#166534}
+.pagination-chevron{width:20px;height:20px;display:inline-block;vertical-align:middle;color:#166534}
+.pagination-chevron-back{transform:rotate(180deg)}
+.module-pagination a{display:flex;flex-direction:column;gap:8px}
+.module-pagination a .pagination-chevron{margin:0 5px}
+@media(max-width:760px){
+  .sidebar{width:min(360px,90vw);box-shadow:8px 0 28px rgba(0,0,0,.16)}
+  .sidebar-inner{padding:20px 16px 24px}
+  .nav-group-toggle{min-height:52px;font-size:17px}
+  .module-nav-link{min-height:50px;font-size:16px}
+}
