@@ -442,6 +442,97 @@
     }
   });
 
+  function initHeroSlider() {
+    const hero = $(".academy-hero");
+    if (!hero) return;
+
+    const slides = $(".hero-slide", hero);
+    const dots = $(".hero-dot", hero);
+    const previous = $('[data-direction="-1"]', hero);
+    const next = $('[data-direction="1"]', hero);
+    if (slides.length < 2) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let activeIndex = 0;
+    let timer = null;
+    let pointerStartX = null;
+
+    function showSlide(index) {
+      activeIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === activeIndex;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+        slide.inert = !active;
+      });
+      dots.forEach((dot, i) => {
+        const active = i === activeIndex;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    function stopAutoPlay() {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      if (reducedMotion.matches || document.hidden) return;
+      timer = window.setInterval(() => showSlide(activeIndex + 1), 6500);
+    }
+
+    previous?.addEventListener("click", () => {
+      showSlide(activeIndex - 1);
+      startAutoPlay();
+    });
+    next?.addEventListener("click", () => {
+      showSlide(activeIndex + 1);
+      startAutoPlay();
+    });
+    dots.forEach(dot => dot.addEventListener("click", () => {
+      showSlide(Number(dot.dataset.goTo));
+      startAutoPlay();
+    }));
+
+    hero.addEventListener("mouseenter", stopAutoPlay);
+    hero.addEventListener("mouseleave", startAutoPlay);
+    hero.addEventListener("focusin", stopAutoPlay);
+    hero.addEventListener("focusout", event => {
+      if (!hero.contains(event.relatedTarget)) startAutoPlay();
+    });
+    hero.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") {
+        showSlide(activeIndex - 1);
+        startAutoPlay();
+      } else if (event.key === "ArrowRight") {
+        showSlide(activeIndex + 1);
+        startAutoPlay();
+      }
+    });
+    hero.addEventListener("pointerdown", event => {
+      pointerStartX = event.clientX;
+    });
+    hero.addEventListener("pointerup", event => {
+      if (pointerStartX === null) return;
+      const distance = event.clientX - pointerStartX;
+      pointerStartX = null;
+      if (Math.abs(distance) > 55) {
+        showSlide(activeIndex + (distance < 0 ? 1 : -1));
+        startAutoPlay();
+      }
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopAutoPlay();
+      else startAutoPlay();
+    });
+    reducedMotion.addEventListener?.("change", startAutoPlay);
+
+    showSlide(0);
+    startAutoPlay();
+  }
+
   async function init() {
     try {
       const response = await fetch("assets/data/modules.json");
@@ -482,5 +573,6 @@
     }
   }
 
+  initHeroSlider();
   init();
 })();
