@@ -1,0 +1,49 @@
+{
+  "id": "ecosystem-community",
+  "introduction": "A guide to ecosystem structure, contribution pathways, community resources, collaboration and responsible project communication.",
+  "learningObjectives": [
+    "Identify the components that make up a language ecosystem.",
+    "Explain contribution, compatibility, provenance and communication expectations.",
+    "Distinguish active, verified projects from roadmap intentions."
+  ],
+  "prerequisites": "Understand the project structure and implementation status conventions.",
+  "studyFocus": "Keep community and ecosystem claims grounded in real repositories, maintainers, releases and active channels.",
+  "sections": [
+    {
+      "title": "Ecosystem scope",
+      "body": "The ecosystem includes language tooling, libraries, documentation, integrations, contributors and community resources. Only existing, verified projects should be presented as active products.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Ecosystem scope\", its relationship to Ecosystem & Community, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Contribution pathways",
+      "body": "Contribution guidance should explain how to propose changes, report defects, review specifications and submit implementation work. Exact repository rules must match the project's actual governance.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Contribution pathways\", its relationship to Ecosystem & Community, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Project communication",
+      "body": "Communicate status accurately and distinguish roadmap intentions from released capabilities.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Project communication\", its relationship to Ecosystem & Community, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Community resources",
+      "body": "Link only to official, maintained channels and repositories. Do not invent community platforms or support commitments.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Community resources\", its relationship to Ecosystem & Community, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Compatibility and trust",
+      "body": "Third-party packages and integrations should follow documented compatibility, provenance and security expectations.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Compatibility and trust\", its relationship to Ecosystem & Community, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Growth",
+      "body": "An ecosystem roadmap should be tied to working tools, maintainers, documentation quality and sustainable release practices.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Growth\", its relationship to Ecosystem & Community, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
