@@ -18,6 +18,46 @@
   let selectedResult = 0;
   let resultLinks = [];
 
+  const PROGRESS_KEY = "waril-academy-progress-v1";
+
+  function readProgress() {
+    try {
+      const value = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
+      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function completedLessons(moduleId) {
+    const value = readProgress()[moduleId];
+    return Array.isArray(value) ? value : [];
+  }
+
+  function saveLessonProgress(moduleId, lessonId, completed) {
+    const progress = readProgress();
+    const lessons = new Set(Array.isArray(progress[moduleId]) ? progress[moduleId] : []);
+    if (completed) lessons.add(lessonId);
+    else lessons.delete(lessonId);
+    progress[moduleId] = [...lessons];
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function updateProgressDisplay(moduleId, total) {
+    const done = Math.min(completedLessons(moduleId).length, total);
+    const percent = total ? Math.round(done / total * 100) : 0;
+    $('[data-progress-module="' + moduleId + '"]').forEach(node => {
+      node.querySelector(".progress-count").textContent = done + " of " + total + " lessons complete";
+      node.querySelector(".progress-fill").style.width = percent + "%";
+      node.querySelector(".progress-track").setAttribute("aria-valuenow", String(percent));
+    });
+  }
+
 
   function makeIcon(name, className = "ui-icon") {
     const paths = {
@@ -73,7 +113,7 @@
     navRoot.replaceChildren();
 
     const groups = new Map();
-    modules.forEach(item => {
+    for (const item of modules) {
       if (!groups.has(item.group)) groups.set(item.group, []);
       groups.get(item.group).push(item);
     });
@@ -132,7 +172,7 @@
     });
   }
 
-  function renderDirectory() {
+  async function renderDirectory() {
     if (!directoryRoot) return;
     directoryRoot.replaceChildren();
     directoryRoot.classList.add("course-grid");
@@ -200,7 +240,12 @@
       open.append(makeIcon("chevron", "directory-chevron"));
       bottom.append(lessons, open);
       body.append(top, title, summary, bottom);
-      card.append(artwork, body);
+      const progressWrap = document.createElement("div");
+      progressWrap.className = "course-progress";
+      progressWrap.dataset.progressModule = item.id;
+      progressWrap.innerHTML = '<div class="progress-meta"><span class="progress-count"></span></div><div class="progress-track" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-fill"></span></div>';
+      card.append(artwork, body, progressWrap);
+      updateProgressDisplay(item.id, Number(item.lessonCount || 0));
       directoryRoot.append(card);
     });
   }
@@ -254,6 +299,7 @@
     hero.innerHTML = '<div class="course-category">' + escapeText(item.group) + ' · MODULE ' + escapeText(item.number) + '</div>' +
       '<h1>' + escapeText(item.title) + '</h1><p class="course-description">' + escapeText(item.summary) + '</p>' +
       '<div class="course-stats"><span>' + (item.sections || []).length + ' lessons</span><span>' + escapeText(item.status) + '</span></div>' +
+      '<div class="course-progress module-progress" data-progress-module="' + escapeText(item.id) + '"><div class="progress-meta"><strong>Your progress</strong><span class="progress-count"></span></div><div class="progress-track" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-fill"></span></div></div>' +
       '<a class="primary-button" href="#course-lessons">Start learning</a>';
 
     const overview = document.createElement("section");
@@ -329,6 +375,26 @@
         review.append(label, question);
         body.append(review);
       }
+      const lessonId = section.anchor || "section-" + (lessonIndex + 1);
+      const isComplete = completedLessons(item.id).includes(lessonId);
+      const completeButton = document.createElement("button");
+      completeButton.type = "button";
+      completeButton.className = "lesson-complete-button" + (isComplete ? " is-complete" : "");
+      completeButton.setAttribute("aria-pressed", String(isComplete));
+      completeButton.textContent = isComplete ? "Completed" : "Mark lesson complete";
+      completeButton.addEventListener("click", () => {
+        const nextState = completeButton.getAttribute("aria-pressed") !== "true";
+        const saved = saveLessonProgress(item.id, lessonId, nextState);
+        if (!saved) {
+          completeButton.textContent = "Storage unavailable";
+          return;
+        }
+        completeButton.setAttribute("aria-pressed", String(nextState));
+        completeButton.classList.toggle("is-complete", nextState);
+        completeButton.textContent = nextState ? "Completed" : "Mark lesson complete";
+        updateProgressDisplay(item.id, (item.sections || []).length);
+      });
+      body.append(completeButton);
       lesson.append(lessonLink, body);
       lessons.append(lesson);
     });
@@ -596,7 +662,7 @@
       modules = catalogue.modules;
       const currentId = new URLSearchParams(location.search).get("id") || "";
       renderNavigation(currentId);
-      renderDirectory();
+      await renderDirectory();
       await renderModule();
 
       const count = $(".module-count");
