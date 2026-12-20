@@ -49,7 +49,7 @@
   }
 
   function updateProgressDisplay(moduleId, total) {
-    const done = Math.min(completedLessons(moduleId).length, total);
+    const done = total > 0 ? Math.min(completedLessons(moduleId).length, total) : completedLessons(moduleId).length;
     const percent = total ? Math.round(done / total * 100) : 0;
     $('[data-progress-module="' + moduleId + '"]').forEach(node => {
       const count = node.querySelector(".progress-count");
