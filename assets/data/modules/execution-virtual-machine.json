@@ -1,0 +1,49 @@
+{
+  "id": "execution-virtual-machine",
+  "introduction": "Study execution stages, instruction processing, runtime state, call behavior and the responsibilities expected of a WARIL virtual machine.",
+  "learningObjectives": [
+    "Explain the purpose of an execution engine or virtual machine.",
+    "Identify the specifications needed for instruction processing, calls and execution state.",
+    "Avoid assuming an instruction set or VM implementation that has not been verified."
+  ],
+  "prerequisites": "Read Compiler Architecture and Runtime Architecture first.",
+  "studyFocus": "Teach the execution concepts while clearly marking instruction formats and VM internals as awaiting the canonical design.",
+  "sections": [
+    {
+      "title": "Execution model",
+      "body": "This module documents how a WARIL program moves from compiled representation into execution. The exact execution model and virtual-machine design must be drawn from its canonical architecture.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Execution model\", its relationship to Execution & Virtual Machine, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Instruction processing",
+      "body": "Instruction formats, dispatch strategy, execution semantics and validation rules are not specified in the currently recorded approved facts. Do not invent an instruction set.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Instruction processing\", its relationship to Execution & Virtual Machine, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Call and control state",
+      "body": "Call frames, function invocation, stack behavior, exception unwinding and task state require explicit VM specification.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Call and control state\", its relationship to Execution & Virtual Machine, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Host and platform boundary",
+      "body": "Execution must respect the host-interface contract and platform security constraints. Do not expose privileged host capabilities by default.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Host and platform boundary\", its relationship to Execution & Virtual Machine, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Failure handling",
+      "body": "Execution errors must integrate with structured runtime errors and preserve causal context. Resource exhaustion and fatal runtime failures must be handled according to documented policy.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Failure handling\", its relationship to Execution & Virtual Machine, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Verification status",
+      "body": "No complete WARIL virtual machine or general-purpose runtime is established as implemented by the available project record. Label VM content as design/reference until verified.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Verification status\", its relationship to Execution & Virtual Machine, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
