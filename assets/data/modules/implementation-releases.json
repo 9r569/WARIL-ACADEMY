@@ -1,0 +1,49 @@
+{
+  "id": "implementation-releases",
+  "introduction": "This module organizes implementation milestones, verification evidence, release criteria, versioning, change communication and maintenance.",
+  "learningObjectives": [
+    "Explain how approved requirements become implementation work and releases.",
+    "Track implementation and test evidence with scope, version and environment.",
+    "Apply release readiness and known-limitation reporting."
+  ],
+  "prerequisites": "Understand project architecture, testing and security status labels.",
+  "studyFocus": "A release state must be backed by concrete artifacts and test evidence; approvals alone do not establish a working release.",
+  "sections": [
+    {
+      "title": "Implementation tracking",
+      "body": "Track each feature against an approved requirement and architecture. Record repository location, implementation owner, dependencies and current state.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Implementation tracking\", its relationship to Implementation & Release Management, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Release states",
+      "body": "Use explicit states such as Draft, Approved, Planned, Implemented and Tested. Do not infer implementation from a design approval or testing from a successful build alone.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"Release states\", its relationship to Implementation & Release Management, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Verification evidence",
+      "body": "For every tested feature, record test scope, commands, environment, version and results. Keep partial coverage visible.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Verification evidence\", its relationship to Implementation & Release Management, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Versioning",
+      "body": "The project must define versioning and compatibility policy before promising stable interfaces or backward compatibility.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Versioning\", its relationship to Implementation & Release Management, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Release readiness",
+      "body": "A release review should consider correctness, security, documentation, compatibility, packaging and known limitations according to an approved checklist.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Release readiness\", its relationship to Implementation & Release Management, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Known implementation boundary",
+      "body": "The available record does not establish a complete general-purpose WARIL compiler or runtime. The separate Math Engine v0.2-1 test evidence is limited to matrix/vector operations and must not be generalized.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Known implementation boundary\", its relationship to Implementation & Release Management, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
