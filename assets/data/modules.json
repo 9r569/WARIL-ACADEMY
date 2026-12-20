@@ -15,36 +15,49 @@
         {
           "title": "What WARIL is",
           "body": "WARIL is a programming-language project with a dedicated language design, engineering architecture and learning programme. Its Academy is the technical reference for the project, not a claim that every planned component is already available as a working tool.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"What WARIL is\", its relationship to Introduction to WARIL Language, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Project goals",
           "body": "The recorded design direction prioritizes readable, beginner-friendly syntax and a coherent engineering foundation. Language decisions should be easy to read, explicit about behavior and consistent across the specification.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Project goals\", its relationship to Introduction to WARIL Language, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Source files and conventions",
           "body": "The approved source-file extension is .war. The initial language syntax is English-only; Swahili-language syntax has been deferred. Keywords are lowercase. Braces {} delimit blocks.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Source files and conventions\", its relationship to Introduction to WARIL Language, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "How to read this Academy",
           "body": "Treat approved decisions as normative only within their approved scope. Treat proposals as drafts. Treat implementation and testing as separate evidence categories. An approved specification does not prove a feature exists in an executable compiler.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"How to read this Academy\", its relationship to Introduction to WARIL Language, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Learning path",
           "body": "Start with the overview, then study the formal specification. Continue into compiler, runtime and execution architecture before exploring security, libraries, tools and platform topics.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Learning path\", its relationship to Introduction to WARIL Language, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Project status discipline",
           "body": "Every page should distinguish Approved design, Draft or Planned work, Implemented functionality and Tested behavior. Never infer one status from another.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Project status discipline\", its relationship to Introduction to WARIL Language, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain what WARIL is and what the Academy documents.",
+        "Distinguish an approved language decision from implemented and tested software.",
+        "Recognize the .war source-file convention and the project's current learning path."
+      ],
+      "prerequisites": "No prior WARIL knowledge is required.",
+      "studyFocus": "Start by understanding the project boundaries. WARIL is a language project; this Academy records design decisions and evidence, but does not imply that every component is already executable."
     },
     {
       "id": "language-overview",
@@ -59,41 +72,55 @@
         {
           "title": "Language design principles",
           "body": "The recorded design principle is readability first: prefer clear, familiar words over punctuation-heavy syntax where that improves beginner comprehension. Do not silently replace already-approved syntax or operators.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Language design principles\", its relationship to Language Overview, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Declarations and mutability",
           "body": "The approved declaration distinction is const for immutable bindings and set for reassignable bindings. Reassignment must preserve the declared type.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Declarations and mutability\", its relationship to Language Overview, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Types and values",
           "body": "The unified numeric type is num. Further type-system details, conversions, inference rules and value semantics must be taken from the approved master specification rather than inferred.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Types and values\", its relationship to Language Overview, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Expressions and operators",
           "body": "Approved arithmetic operators: +, -, *, /, %, **. Comparisons: ==, !=, >, <, >=, <=. Assignment forms: =, +=, -=, *=, /=, %=. Increment/decrement: ++ and --.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Expressions and operators\", its relationship to Language Overview, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Logical and bitwise operations",
           "body": "Logical operators are &, | and !. Bitwise operators are ^, ~, << and >>; & and | are not the bitwise forms. Keep this distinction consistent in examples and documentation.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Logical and bitwise operations\", its relationship to Language Overview, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Program blocks and output",
           "body": "Blocks use braces {}. display(content) is the console-output form. show is reserved for UI display; this does not establish that a UI runtime is implemented.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Program blocks and output\", its relationship to Language Overview, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Naming and syntax conventions",
           "body": "Keywords are lowercase. The @ symbol is removed from WARIL syntax, including testing annotations and reflection/metadata. Prefer readable lowercase declaration forms.",
-          "anchor": "section-7"
+          "anchor": "section-7",
+          "reviewQuestion": "Can you explain the purpose of \"Naming and syntax conventions\", its relationship to Language Overview, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Read the approved declaration, type and operator decisions.",
+        "Explain the difference between console output and UI display syntax.",
+        "Apply the readability and consistency principles without changing approved syntax."
+      ],
+      "prerequisites": "Read the Introduction to WARIL Language first.",
+      "studyFocus": "Use this module as the quick conceptual map. When a syntax detail is approved, preserve it consistently; when it is only draft, label it instead of presenting it as final."
     },
     {
       "id": "language-specification",
@@ -108,51 +135,67 @@
         {
           "title": "Normative status",
           "body": "This page is an index to approved language decisions captured in the project context. It is not a complete formal grammar. Rules not explicitly recorded here must be sourced from the canonical specification before being documented as final.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Normative status\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Lexical and source conventions",
-          "body": "The source extension is .war. Initial syntax is English-only. Keywords are lowercase and code blocks use braces. The @ symbol is not part of the language.",
-          "anchor": "section-2"
+          "body": "The source extension is .war. The recorded preliminary lexical design specifies UTF-8 source text, Unicode identifiers normalized to NFC and checked against XID identifier rules, lowercase case-sensitive keywords, and English-only syntax initially. Braces {} delimit blocks. The preliminary draft also records statement termination by newline or an optional semicolon. These lexical and termination details are DRAFT material and must not be presented as a fully finalized grammar.",
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Lexical and source conventions\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Bindings",
-          "body": "const declares an immutable binding. set declares a reassignable binding. Reassignment is type-consistent; a binding cannot silently change its established type.",
-          "anchor": "section-3"
+          "body": "const declares an immutable binding; set declares a reassignable binding. Reassignment must preserve the binding's established type. Preliminary grammar material also records fn as a function-declaration keyword, but its complete signature grammar and semantics must be checked against the current approved language specification before being treated as final.",
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Bindings\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Numeric type",
           "body": "num is the approved unified numeric type. Numeric representation, overflow, precision, literal grammar and conversion behavior require the detailed specification.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Numeric type\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Operator reference",
           "body": "Arithmetic: + - * / % **. Comparison: == != > < >= <=. Assignment: = += -= *= /= %= . Increment/decrement: ++ --. Logical: & | !. Bitwise: ^ ~ << >>.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Operator reference\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Output and UI display",
           "body": "display(content) is the console output keyword. show is used for UI display. The existence of show in syntax is not evidence of a completed UI rendering engine.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Output and UI display\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Testing declaration forms",
           "body": "Approved readable forms include test name(), test suite Name { ... }, benchmark name(), fuzz name(...), before each { ... }. The old annotation-style @ approach is removed.",
-          "anchor": "section-7"
+          "anchor": "section-7",
+          "reviewQuestion": "Can you explain the purpose of \"Testing declaration forms\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Error handling",
           "body": "The approved error-handling design includes structured error objects and stable codes; syntax, type, runtime and system categories; try, multiple typed catch clauses, optional finally, throw, propagation and cause preservation; async error propagation; recoverable versus fatal errors; safe diagnostics and production information-leakage protections. Full grammar details should be copied from the approved Part 2 specification.",
-          "anchor": "section-8"
+          "anchor": "section-8",
+          "reviewQuestion": "Can you explain the purpose of \"Error handling\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Unspecified grammar",
-          "body": "Do not invent precedence, associativity, function declaration grammar, class/object syntax, generics, imports, string interpolation, nullability, pattern matching or other rules without the master specification.",
-          "anchor": "section-9"
+          "body": "Do not invent operator precedence, associativity, complete function grammar, class/object syntax, generics, imports, string interpolation, nullability, pattern matching or other missing rules. The preliminary grammar/AST work is draft material. Label each rule as Approved or Draft and link the exact specification revision that establishes it.",
+          "anchor": "section-9",
+          "reviewQuestion": "Can you explain the purpose of \"Unspecified grammar\", its relationship to Language Specification, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Separate normative approved rules from draft grammar material.",
+        "Identify lexical, declaration, operator, testing and error-handling rules currently recorded.",
+        "Recognize which language rules still require the canonical specification."
+      ],
+      "prerequisites": "Understand the Language Overview and its approved syntax decisions.",
+      "studyFocus": "This is the authority-facing module. Separate approved decisions from draft lexical and grammar work, and never fill missing grammar rules by assumption."
     },
     {
       "id": "compiler-architecture",
@@ -167,36 +210,49 @@
         {
           "title": "Compiler responsibility",
           "body": "The compiler architecture must define how .war source is validated and transformed. The complete compiler stage sequence and data contracts are not established by the approved details currently available to this Academy.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Compiler responsibility\", its relationship to Compiler Architecture, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Front-end concerns",
           "body": "A compiler front end normally has to define source reading, lexical analysis, parsing and semantic validation. Document exact WARIL behavior, error recovery and stage boundaries only when backed by the compiler specification.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Front-end concerns\", its relationship to Compiler Architecture, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Intermediate representation",
           "body": "The project has an approved security architecture area covering compiler and intermediate-representation integrity. The exact IR schema, instruction set and lowering pipeline must be sourced from the compiler design.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Intermediate representation\", its relationship to Compiler Architecture, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Optimization boundaries",
           "body": "Optimization must preserve language semantics and the guarantees of the security design. No optimization pass list or performance claim should be published without implementation or specification evidence.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Optimization boundaries\", its relationship to Compiler Architecture, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Diagnostics",
           "body": "Compiler diagnostics should map to the project's structured error model and stable error-code policy. Preserve causes and useful source context while avoiding sensitive production details.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Diagnostics\", its relationship to Compiler Architecture, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Verification",
           "body": "Compiler tests should cover valid programs, invalid syntax, type errors, malformed input, resource exhaustion and security invariants. Actual compiler availability and test results must be recorded separately.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Verification\", its relationship to Compiler Architecture, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain the compiler's role in transforming source code while preserving language meaning.",
+        "Identify front-end, semantic-analysis, intermediate-representation and diagnostic responsibilities.",
+        "Distinguish proposed compiler architecture from verified implementation."
+      ],
+      "prerequisites": "Understand the Language Specification and basic compiler concepts.",
+      "studyFocus": "Explain each compiler stage through its inputs, outputs, invariants and failure modes. The exact WARIL pipeline remains dependent on the canonical compiler architecture."
     },
     {
       "id": "runtime-architecture",
@@ -211,36 +267,49 @@
         {
           "title": "Runtime responsibilities",
           "body": "The runtime is the execution support layer for compiled WARIL programs. Its exact component inventory, public interfaces and lifecycle guarantees require the approved runtime architecture document.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Runtime responsibilities\", its relationship to Runtime Architecture, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Runtime and compiler boundary",
           "body": "Document the compiler output/runtime input contract, validation guarantees and version compatibility. Do not assume a particular bytecode or IR format without the specification.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Runtime and compiler boundary\", its relationship to Runtime Architecture, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Execution state",
           "body": "Runtime state includes the resources and values required while a program executes. The exact representation, isolation and lifetime rules must be specified by the runtime design.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Execution state\", its relationship to Runtime Architecture, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Errors and failures",
           "body": "Runtime failures belong to the structured error model. Preserve stable codes, causes and async propagation. Distinguish recoverable failures from fatal conditions according to the approved error specification.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Errors and failures\", its relationship to Runtime Architecture, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Resource governance",
           "body": "Runtime resource use must respect the approved memory, resource-limit and security controls. Exact quotas, scheduling rules and cleanup semantics are not to be guessed.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Resource governance\", its relationship to Runtime Architecture, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Implementation status",
           "body": "A runtime architecture being approved does not mean the runtime has been implemented or tested. Link only verified builds and test evidence.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Implementation status\", its relationship to Runtime Architecture, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain why a language runtime is needed and where it sits relative to the compiler.",
+        "Identify runtime responsibilities for execution, errors, resources and host boundaries.",
+        "Describe what evidence is required before claiming a runtime feature exists."
+      ],
+      "prerequisites": "Understand the compiler's role and the distinction between compiled output and execution.",
+      "studyFocus": "Explain the runtime as a set of responsibilities and contracts. Do not invent component names, bytecode formats, scheduler rules or public APIs."
     },
     {
       "id": "execution-virtual-machine",
@@ -255,36 +324,49 @@
         {
           "title": "Execution model",
           "body": "This module documents how a WARIL program moves from compiled representation into execution. The exact execution model and virtual-machine design must be drawn from its canonical architecture.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Execution model\", its relationship to Execution & Virtual Machine, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Instruction processing",
           "body": "Instruction formats, dispatch strategy, execution semantics and validation rules are not specified in the currently recorded approved facts. Do not invent an instruction set.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Instruction processing\", its relationship to Execution & Virtual Machine, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Call and control state",
           "body": "Call frames, function invocation, stack behavior, exception unwinding and task state require explicit VM specification.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Call and control state\", its relationship to Execution & Virtual Machine, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Host and platform boundary",
           "body": "Execution must respect the host-interface contract and platform security constraints. Do not expose privileged host capabilities by default.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Host and platform boundary\", its relationship to Execution & Virtual Machine, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Failure handling",
           "body": "Execution errors must integrate with structured runtime errors and preserve causal context. Resource exhaustion and fatal runtime failures must be handled according to documented policy.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Failure handling\", its relationship to Execution & Virtual Machine, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Verification status",
           "body": "No complete WARIL virtual machine or general-purpose runtime is established as implemented by the available project record. Label VM content as design/reference until verified.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Verification status\", its relationship to Execution & Virtual Machine, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain the purpose of an execution engine or virtual machine.",
+        "Identify the specifications needed for instruction processing, calls and execution state.",
+        "Avoid assuming an instruction set or VM implementation that has not been verified."
+      ],
+      "prerequisites": "Read Compiler Architecture and Runtime Architecture first.",
+      "studyFocus": "Teach the execution concepts while clearly marking instruction formats and VM internals as awaiting the canonical design."
     },
     {
       "id": "security-architecture",
@@ -299,41 +381,55 @@
         {
           "title": "WEA-24 purpose",
           "body": "WEA-24 is the WARIL security architecture programme. Its purpose is to organize security controls across language tooling, compiler, intermediate representation, runtime, platform interfaces, hardware-facing boundaries and operational governance.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"WEA-24 purpose\", its relationship to Security Architecture (WEA-24), and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Coverage and register discipline",
           "body": "The recorded register includes approved architecture work through at least WEA-24.47. Each architecture must be checked against the existing register before adding a new one; extend existing controls when possible and avoid duplicate domains.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Coverage and register discipline\", its relationship to Security Architecture (WEA-24), and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Compiler and IR integrity",
           "body": "The WEA-24 programme includes a Secure Compiler, Intermediate Representation & Runtime Execution Integrity Architecture (WEA-24.45). This is an approved design, not proof of implementation or testing.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Compiler and IR integrity\", its relationship to Security Architecture (WEA-24), and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Secure hardware resource access",
           "body": "The programme includes Secure Hardware Resource Access, DMA Protection & Device Interface Security (WEA-24.46) in the approved register. Its scope should be documented from the canonical proposal; do not invent implementation details.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Secure hardware resource access\", its relationship to Security Architecture (WEA-24), and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Further approved register entries",
-          "body": "The recorded approval includes WEA-24.47. Its exact title and control requirements must be retrieved from the master WEA-24 register before being expanded here. Do not guess the title.",
-          "anchor": "section-5"
+          "body": "WEA-24.47 is titled “Secure Hardware Resource Access, DMA Protection & Device Interface Security”. Its approved design scope includes IOMMU-backed restricted DMA mappings, device identity and authorization, driver integrity and isolation, MMIO/peripheral access protection, lifecycle revocation, resource quotas and audit, and fail-closed behavior on unsupported platforms. This is approved design only; implementation, testing and independent verification are not confirmed.",
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Further approved register entries\", its relationship to Security Architecture (WEA-24), and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Security lifecycle",
           "body": "Security documentation should state threat assumptions, assets, trust boundaries, controls, failure behavior, verification evidence, operational ownership and residual risks where those are defined in the source architecture.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Security lifecycle\", its relationship to Security Architecture (WEA-24), and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Status and evidence",
           "body": "Approved means the design was accepted. Implemented means code or infrastructure exists. Tested means evidence demonstrates expected behavior. Keep these states separate on every WEA-24 page.",
-          "anchor": "section-7"
+          "anchor": "section-7",
+          "reviewQuestion": "Can you explain the purpose of \"Status and evidence\", its relationship to Security Architecture (WEA-24), and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Describe the purpose and coverage of the WEA-24 security programme.",
+        "Explain how security architectures map threats, trust boundaries and controls.",
+        "Distinguish approved design from implemented, tested and independently verified controls."
+      ],
+      "prerequisites": "Basic understanding of language tooling, compiler and runtime boundaries is helpful.",
+      "studyFocus": "Treat WEA-24 as a connected security register, not a collection of unrelated features. Keep every architecture's scope and evidence traceable."
     },
     {
       "id": "standard-library",
@@ -348,36 +444,49 @@
         {
           "title": "Purpose",
           "body": "The standard library is the shared collection of language-provided capabilities. Its actual package inventory and API contracts must come from the approved library specification.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Purpose\", its relationship to Standard Library, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "API consistency",
           "body": "Library APIs should follow the language's readable syntax, stable error model and documented type rules. Avoid publishing speculative function names or signatures.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"API consistency\", its relationship to Standard Library, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Module boundaries",
           "body": "Each library component should document its purpose, inputs, outputs, error behavior, resource requirements and supported platforms.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Module boundaries\", its relationship to Standard Library, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Security",
           "body": "Library capabilities must respect least privilege and explicit host boundaries. Sensitive operations should not be exposed as unrestricted ambient authority.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Security\", its relationship to Standard Library, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Compatibility",
           "body": "Versioning and compatibility guarantees need an explicit policy. Do not claim stability or backward compatibility until the project has approved and adopted such a policy.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Compatibility\", its relationship to Standard Library, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Implementation catalogue",
           "body": "List a library item as implemented only when its source and tests can be identified. A planned API belongs in a clearly marked planned section.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Implementation catalogue\", its relationship to Standard Library, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain the role of a standard library in a programming language.",
+        "Identify what a complete API reference must document for each library capability.",
+        "Separate planned library APIs from source-backed and tested APIs."
+      ],
+      "prerequisites": "Understand the language's type, function and error-handling conventions.",
+      "studyFocus": "For every future library entry, document purpose, signature, types, errors, resource use, platform support and verification evidence."
     },
     {
       "id": "error-diagnostics",
@@ -392,41 +501,55 @@
         {
           "title": "Structured error model",
           "body": "The approved Part 2 error-handling design includes structured error objects and stable error codes so software can inspect failures consistently.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Structured error model\", its relationship to Error & Diagnostic System, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Error categories",
           "body": "The approved categories include syntax errors, type errors, runtime errors and system errors. Each category should have defined ownership and diagnostic behavior.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Error categories\", its relationship to Error & Diagnostic System, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Handling syntax",
           "body": "The approved design includes try, multiple typed catch clauses, optional finally and throw. Exact production grammar and catch matching rules must follow the canonical Part 2 specification.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Handling syntax\", its relationship to Error & Diagnostic System, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Propagation and causes",
           "body": "Error propagation preserves cause information. Async task failures also propagate through the defined error model; do not silently discard causal context.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Propagation and causes\", its relationship to Error & Diagnostic System, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Recoverable and fatal failures",
           "body": "The specification distinguishes recoverable errors from fatal conditions. Recovery must be permitted only where the runtime and resource state remain valid.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Recoverable and fatal failures\", its relationship to Error & Diagnostic System, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Diagnostics and security",
           "body": "Developer diagnostics should be useful and structured. Production reporting must avoid leaking secrets, internal memory, sensitive paths or other protected implementation details.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Diagnostics and security\", its relationship to Error & Diagnostic System, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Verification",
           "body": "Test syntax, type, runtime and system errors; nested causes; multiple catch branches; finally behavior; async propagation; fatal failure boundaries and production redaction.",
-          "anchor": "section-7"
+          "anchor": "section-7",
+          "reviewQuestion": "Can you explain the purpose of \"Verification\", its relationship to Error & Diagnostic System, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain structured errors, stable codes and error categories.",
+        "Trace error propagation and preserved causes, including asynchronous failures.",
+        "Explain recoverable versus fatal errors and safe production diagnostics."
+      ],
+      "prerequisites": "Understand the Language Specification and basic control flow.",
+      "studyFocus": "Use the approved Part 2.12 error-handling design as the normative source for the recorded error model and preserve its safety requirements."
     },
     {
       "id": "memory-resources",
@@ -441,36 +564,49 @@
         {
           "title": "Scope",
           "body": "This module covers how WARIL programs and runtime components acquire, own, use and release memory and other resources. Exact ownership semantics must be sourced from the approved memory specification.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Scope\", its relationship to Memory & Resource Management, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Binding and value rules",
           "body": "The approved const/set distinction defines binding mutability, not by itself object mutability, memory ownership or lifetime. Do not conflate these concepts.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Binding and value rules\", its relationship to Memory & Resource Management, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Resource lifecycle",
           "body": "Document acquisition, ownership transfer, borrowing, cleanup and failure behavior only when the language/runtime design defines them.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Resource lifecycle\", its relationship to Memory & Resource Management, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Limits and exhaustion",
           "body": "Resource limits and exhaustion handling must be explicit and coordinated with runtime and security architecture. Do not invent numeric quotas.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Limits and exhaustion\", its relationship to Memory & Resource Management, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Concurrency interactions",
           "body": "Shared resources require synchronization and lifecycle rules consistent with the concurrency design. Avoid assuming thread safety from a type or API name.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Concurrency interactions\", its relationship to Memory & Resource Management, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Verification",
           "body": "Tests should cover normal cleanup, early exit, errors, nested resource use, exhaustion and repeated operations. Record actual evidence separately.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Verification\", its relationship to Memory & Resource Management, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Distinguish binding mutability from object mutability, ownership and lifetime.",
+        "Identify the lifecycle questions that a memory and resource model must answer.",
+        "Explain why limits, cleanup and failure behavior need explicit rules."
+      ],
+      "prerequisites": "Understand values, bindings, runtime responsibilities and resource lifetimes.",
+      "studyFocus": "Do not infer memory ownership from const/set. Explain ownership, lifetime, cleanup and exhaustion only where the memory/runtime specification defines them."
     },
     {
       "id": "async-concurrency",
@@ -485,36 +621,49 @@
         {
           "title": "Scope",
           "body": "This module documents asynchronous tasks and concurrent execution. The approved error-handling specification confirms that async task errors propagate through the structured error model.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Scope\", its relationship to Async & Concurrency, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Task model",
           "body": "The exact task syntax, scheduler, execution model and task lifecycle require the canonical async/concurrency specification. Do not introduce unapproved keywords or operators.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Task model\", its relationship to Async & Concurrency, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Error propagation",
           "body": "Async failures must preserve error identity and cause information as defined by the error-handling specification. Document cancellation and aggregation only if those rules are approved.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Error propagation\", its relationship to Async & Concurrency, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Shared state",
           "body": "Synchronization, atomicity, ownership and data-race guarantees must be explicitly defined. Do not assume a particular threading model.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Shared state\", its relationship to Async & Concurrency, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Cancellation and shutdown",
           "body": "Task cancellation, cooperative shutdown, timeout and cleanup semantics need authoritative specification before being presented as final behavior.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Cancellation and shutdown\", its relationship to Async & Concurrency, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Testing",
           "body": "The approved testing vocabulary includes test, test suite, benchmark and fuzz declarations, with before each lifecycle form. Concurrency-specific test guarantees remain dependent on the async specification.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Testing\", its relationship to Async & Concurrency, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain the difference between asynchronous work and concurrent execution.",
+        "Identify the task, scheduling, cancellation and shared-state rules a complete design must define.",
+        "Describe the approved asynchronous error-propagation requirement."
+      ],
+      "prerequisites": "Understand functions, runtime execution and structured error handling.",
+      "studyFocus": "Separate confirmed async error propagation from unconfirmed task syntax, scheduling and synchronization semantics."
     },
     {
       "id": "modules-packages",
@@ -529,36 +678,49 @@
         {
           "title": "Purpose",
           "body": "Modules and packages provide organization and reuse boundaries for WARIL source and libraries. The exact import and package grammar must come from the approved language specification.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Purpose\", its relationship to Modules & Package Management, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Module identity",
           "body": "Document module names, package identity and resolution rules only after the canonical package design defines them.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Module identity\", its relationship to Modules & Package Management, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Dependencies",
           "body": "Dependency selection, version constraints, transitive resolution, lockfiles and integrity verification require an approved package-management specification.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Dependencies\", its relationship to Modules & Package Management, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Build reproducibility",
           "body": "A reproducible build requires stable inputs and recorded dependency resolution. Do not claim deterministic builds until implemented and tested.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Build reproducibility\", its relationship to Modules & Package Management, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Trust and supply chain",
           "body": "Package provenance, integrity, signature verification and vulnerability handling should align with WEA-24 security governance.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Trust and supply chain\", its relationship to Modules & Package Management, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Compatibility",
           "body": "Package API compatibility and versioning policies must be explicit; avoid inventing semantic-versioning guarantees.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Compatibility\", its relationship to Modules & Package Management, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain how modules and packages organize reusable source and libraries.",
+        "Identify import, dependency, version and integrity rules that need formal definition.",
+        "Explain why reproducible dependency resolution matters."
+      ],
+      "prerequisites": "Understand source files, declarations and the language's project organization.",
+      "studyFocus": "Treat package resolution and dependency integrity as design requirements until exact grammar, resolver behavior and tooling are specified."
     },
     {
       "id": "developer-tools",
@@ -573,36 +735,49 @@
         {
           "title": "Tooling scope",
           "body": "Developer tooling may include editors, language services, formatters, diagnostics and project workflows. The actual supported tool list must be maintained from repository evidence.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Tooling scope\", its relationship to Developer Tools & IDE, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Editor support",
           "body": "Syntax highlighting and completion should follow the canonical grammar. Do not mark an editor integration as available without a maintained implementation.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Editor support\", its relationship to Developer Tools & IDE, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Diagnostics integration",
           "body": "Tooling should surface structured syntax, type, runtime and system diagnostics without losing stable error codes or source context.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Diagnostics integration\", its relationship to Developer Tools & IDE, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Formatting",
           "body": "A formatter must preserve program meaning and follow approved naming, whitespace and block conventions. No canonical formatter rules are assumed here.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Formatting\", its relationship to Developer Tools & IDE, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Project workflows",
           "body": "Build, run, test and package commands should be documented only after the relevant CLI tools exist and are verified.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Project workflows\", its relationship to Developer Tools & IDE, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "IDE and language server",
           "body": "Language-server protocol support, debugging and refactoring features are planned topics unless their implementation can be linked and tested.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"IDE and language server\", its relationship to Developer Tools & IDE, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Identify the roles of editor support, diagnostics, formatting and project tools.",
+        "Explain how tooling depends on an accurate language grammar and error model.",
+        "Distinguish planned integrations from tools that are actually maintained."
+      ],
+      "prerequisites": "Understand the language grammar and diagnostic categories.",
+      "studyFocus": "Only describe tools as available when a maintained repository implementation can be linked and tested."
     },
     {
       "id": "testing-quality",
@@ -617,41 +792,55 @@
         {
           "title": "Testing philosophy",
           "body": "Testing must provide evidence for language semantics, compiler behavior, runtime behavior, security controls and platform compatibility. A passing test suite is scoped evidence, not proof of total correctness.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Testing philosophy\", its relationship to Testing & Quality Assurance, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Approved declaration forms",
           "body": "The approved readable testing forms include test name(), test suite Name { ... }, benchmark name(), fuzz name(...), and before each { ... }. The @ annotation symbol is removed.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Approved declaration forms\", its relationship to Testing & Quality Assurance, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Test suites and lifecycle",
           "body": "Test suites group related tests. The approved before each form expresses per-test setup. Additional lifecycle forms and teardown behavior must follow the full testing specification.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Test suites and lifecycle\", its relationship to Testing & Quality Assurance, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Benchmarks",
           "body": "Benchmark declarations are part of the approved syntax direction. Benchmark methodology, statistical reporting and performance thresholds need a dedicated approved policy.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Benchmarks\", its relationship to Testing & Quality Assurance, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Fuzzing",
           "body": "Fuzz declarations are part of the approved syntax direction. Input generation, corpus handling, reproducibility and crash triage require specification and tool implementation.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Fuzzing\", its relationship to Testing & Quality Assurance, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Quality gates",
           "body": "Quality gates should include correctness, regression, security, portability and documentation checks. Define exact gates in release policy rather than inventing thresholds.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Quality gates\", its relationship to Testing & Quality Assurance, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Evidence reporting",
           "body": "Record test command, environment, version, date, scope and result. Do not describe approved designs as tested.",
-          "anchor": "section-7"
+          "anchor": "section-7",
+          "reviewQuestion": "Can you explain the purpose of \"Evidence reporting\", its relationship to Testing & Quality Assurance, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain the approved test, suite, benchmark, fuzz and before-each declaration forms.",
+        "Choose appropriate test levels for language, compiler, runtime and security behavior.",
+        "Record reproducible evidence without overstating coverage."
+      ],
+      "prerequisites": "Understand basic program structure and the approved testing declaration forms.",
+      "studyFocus": "A test declaration is syntax; a passing test is evidence. Record the exact tested component and scope."
     },
     {
       "id": "host-interface",
@@ -666,36 +855,49 @@
         {
           "title": "Boundary purpose",
           "body": "The host interface defines how WARIL code can interact with the environment in which it runs. Exact host APIs and calling conventions require the approved host-interface design.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Boundary purpose\", its relationship to Host Interface & Integrations, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Capability exposure",
           "body": "Host capabilities should be explicit and limited to the authority a program needs. Avoid unrestricted ambient access to files, devices, processes or network services.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Capability exposure\", its relationship to Host Interface & Integrations, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Data conversion",
           "body": "Cross-boundary values need defined representation, ownership, validation and error conversion. Do not assume automatic conversion semantics.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Data conversion\", its relationship to Host Interface & Integrations, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Lifecycle",
           "body": "Host resources require explicit creation, use, release and failure behavior coordinated with runtime resource management.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Lifecycle\", its relationship to Host Interface & Integrations, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Security controls",
           "body": "Host calls are trust boundaries and should be covered by WEA-24 controls, diagnostics redaction and permission policy.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Security controls\", its relationship to Host Interface & Integrations, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Integrations",
           "body": "List a host integration as supported only when its API, platform scope and verification evidence are available.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Integrations\", its relationship to Host Interface & Integrations, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain the boundary between WARIL programs and their host environment.",
+        "Describe explicit capability access, validation, ownership and error conversion.",
+        "Identify host integrations as security-sensitive trust boundaries."
+      ],
+      "prerequisites": "Understand runtime architecture and security trust boundaries.",
+      "studyFocus": "Every host operation is a trust boundary. Explain permissions, input validation, ownership and failure behavior before describing a capability as supported."
     },
     {
       "id": "networking-distributed",
@@ -710,36 +912,49 @@
         {
           "title": "Scope",
           "body": "This module is a documentation area for network communication and distributed application concerns. It does not imply that WARIL already ships a networking library.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Scope\", its relationship to Networking & Distributed Systems, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Transport and protocols",
           "body": "Supported transports, protocol APIs and connection lifecycle must be sourced from a standard-library or networking specification.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Transport and protocols\", its relationship to Networking & Distributed Systems, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Serialization",
           "body": "Serialization requires explicit data formats, compatibility rules, validation and safe parsing behavior. No default wire format is assumed.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Serialization\", its relationship to Networking & Distributed Systems, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Resilience",
           "body": "Timeouts, retries, backoff, idempotency and failure handling must be defined at the API level. Avoid generic retry behavior that could duplicate side effects.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Resilience\", its relationship to Networking & Distributed Systems, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Security",
           "body": "Network integrations should use authenticated and protected channels where required, validate remote input and avoid exposing credentials in diagnostics.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Security\", its relationship to Networking & Distributed Systems, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Distributed behavior",
           "body": "Consistency, ordering, delivery guarantees and coordination semantics must be explicit for each distributed API. Do not claim exactly-once behavior without proof.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Distributed behavior\", its relationship to Networking & Distributed Systems, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain the concerns involved in networked and distributed applications.",
+        "Identify protocol, serialization, timeout, retry and delivery guarantees that APIs must define.",
+        "Avoid claiming support for a network API without an implementation and evidence."
+      ],
+      "prerequisites": "Basic programming, API and host-interface concepts are recommended.",
+      "studyFocus": "Describe the engineering concerns without claiming that a particular transport, protocol or serialization library ships with WARIL."
     },
     {
       "id": "platform-portability",
@@ -754,36 +969,49 @@
         {
           "title": "Portability goals",
           "body": "This module documents the platforms and environments WARIL intends to support. An approved support matrix is required before naming platforms as officially supported.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Portability goals\", its relationship to Platform & Portability, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Operating-system boundaries",
           "body": "Filesystem, process, environment, clock and device behavior vary by host. These differences belong behind documented interfaces and capability checks.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Operating-system boundaries\", its relationship to Platform & Portability, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Architecture differences",
           "body": "CPU architecture, endianness, alignment and instruction support can affect compiler and runtime implementation. Exact supported targets need an implementation matrix.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Architecture differences\", its relationship to Platform & Portability, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Compatibility",
           "body": "Define source, binary, runtime and package compatibility independently. Do not use the word portable as a substitute for tested platform coverage.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Compatibility\", its relationship to Platform & Portability, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Security",
           "body": "Platform-specific privileges and hardware access must follow WEA-24 security controls and explicit host capability policy.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Security\", its relationship to Platform & Portability, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Verification",
           "body": "Record OS, architecture, toolchain, build identifier and test coverage for every claimed target.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Verification\", its relationship to Platform & Portability, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain why operating systems and processor architectures affect language tooling.",
+        "Distinguish source, binary, runtime and package compatibility.",
+        "Describe the evidence needed to claim a platform is supported."
+      ],
+      "prerequisites": "Understand compiler, runtime and host-platform boundaries.",
+      "studyFocus": "A target is supported only when the project defines it and reproducible build/test evidence exists."
     },
     {
       "id": "data-scientific",
@@ -798,36 +1026,49 @@
         {
           "title": "Scope",
           "body": "This module covers data-oriented and scientific computing topics that may be provided by the language or its libraries. It does not imply an existing numerical library beyond separately verified implementations.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Scope\", its relationship to Data & Scientific Computing, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Numeric foundation",
           "body": "num is the approved unified numeric type. Precision, integer/floating representation, overflow, rounding and conversion rules require the detailed numeric specification.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Numeric foundation\", its relationship to Data & Scientific Computing, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Existing implementation evidence",
           "body": "A separate WARIL Math Engine v0.2-1 project has been recorded as having Node tests pass for matrix and vector operations. This evidence applies only to that project and those operations; it does not establish a complete WARIL compiler or standard library.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Existing implementation evidence\", its relationship to Data & Scientific Computing, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Data structures",
           "body": "Array, matrix, vector, tensor and collection APIs must be documented from their own approved contracts. Do not assume shape, indexing or mutation semantics.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Data structures\", its relationship to Data & Scientific Computing, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Scientific correctness",
           "body": "Numerical algorithms should document precision, stability, domain restrictions and expected error. Benchmarks must not replace correctness tests.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Scientific correctness\", its relationship to Data & Scientific Computing, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Interoperability",
           "body": "Data interchange with host libraries requires explicit memory layout, ownership, type conversion and platform compatibility rules.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Interoperability\", its relationship to Data & Scientific Computing, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain how numeric and data APIs support scientific workloads.",
+        "Recognize the approved num type and the limits of currently recorded numeric semantics.",
+        "Keep Math Engine matrix/vector test evidence separate from compiler or standard-library claims."
+      ],
+      "prerequisites": "Basic numeric and programming concepts are recommended.",
+      "studyFocus": "The Math Engine evidence is limited to matrix/vector operations tested in Node; do not generalize it to a WARIL runtime or standard library."
     },
     {
       "id": "security-governance",
@@ -842,36 +1083,49 @@
         {
           "title": "Governance purpose",
           "body": "Security governance manages how security decisions are reviewed, recorded, implemented, verified and maintained across the WARIL project.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Governance purpose\", its relationship to Security Operations & Governance, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "WEA-24 register",
-          "body": "Use the WEA-24 register as the source of truth for architecture identifiers, titles, scope, dependencies and status. Check existing coverage before adding a new architecture.",
-          "anchor": "section-2"
+          "body": "The approved WEA-24 register covers architectures WEA-24.1 through WEA-24.47. WEA-24.47 is Secure Hardware Resource Access, DMA Protection & Device Interface Security. Before proposing new architecture, compare against existing coverage, extend existing controls where practical and avoid duplicate domains. The full register remains the source for each entry's exact scope and dependencies.",
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"WEA-24 register\", its relationship to Security Operations & Governance, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Design and implementation states",
           "body": "Approved architecture is a design decision. Implemented requires identifiable code or infrastructure. Tested requires reproducible evidence. These statuses must never be collapsed.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Design and implementation states\", its relationship to Security Operations & Governance, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Vulnerability handling",
           "body": "A complete policy should define intake, triage, severity, ownership, remediation, disclosure and release coordination. Publish exact timelines only after policy approval.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Vulnerability handling\", its relationship to Security Operations & Governance, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Release governance",
           "body": "Security-sensitive changes should be reviewed against threat assumptions, regression tests, compatibility and deployment impact.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Release governance\", its relationship to Security Operations & Governance, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Audit evidence",
           "body": "Maintain traceability from requirement to architecture control, implementation, test and release. Preserve unresolved risks and exceptions.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Audit evidence\", its relationship to Security Operations & Governance, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain how security decisions are reviewed, implemented and verified.",
+        "Trace a requirement from architecture control to implementation and test evidence.",
+        "Describe vulnerability, exception and release governance responsibilities."
+      ],
+      "prerequisites": "Read the WEA-24 Security Architecture module.",
+      "studyFocus": "Maintain traceability from risk and requirement to architecture, implementation, verification, owner and release decision."
     },
     {
       "id": "performance-optimization",
@@ -886,36 +1140,49 @@
         {
           "title": "Performance principles",
           "body": "Performance work should begin with a measured workload and a repeatable baseline. Avoid claims based on unrepeatable microbenchmarks or unverified estimates.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Performance principles\", its relationship to Performance & Optimization, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Measurement",
           "body": "Record hardware, OS, runtime/compiler version, workload, warm-up, repetitions and measurement method. Keep correctness and performance results distinct.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Measurement\", its relationship to Performance & Optimization, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Optimization safety",
           "body": "Optimizations must preserve approved language semantics, error behavior and security invariants. Compiler and IR integrity controls apply to transformations.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Optimization safety\", its relationship to Performance & Optimization, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Resource cost",
           "body": "Measure time, memory and other relevant resource use within defined workloads. Do not publish numeric targets without an approved performance policy.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Resource cost\", its relationship to Performance & Optimization, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Regression control",
           "body": "Benchmarks can detect trends but do not alone prove correctness. Pair performance tracking with regression and semantic tests.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Regression control\", its relationship to Performance & Optimization, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Status",
           "body": "No general WARIL compiler/runtime performance claim should be made until the relevant implementation and reproducible benchmark evidence exist.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Status\", its relationship to Performance & Optimization, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain measurement-first performance engineering.",
+        "Identify workload, environment and repeatability details needed for benchmarks.",
+        "Ensure optimizations preserve language semantics, diagnostics and security invariants."
+      ],
+      "prerequisites": "Understand execution, compiler/runtime boundaries and testing methodology.",
+      "studyFocus": "Publish measured results with environment and method. No general WARIL compiler/runtime performance claim is established yet."
     },
     {
       "id": "documentation-learning",
@@ -930,36 +1197,49 @@
         {
           "title": "Documentation purpose",
           "body": "The Academy is the central learning and technical reference for WARIL Language, its subsystems, approved design decisions and implementation evidence.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Documentation purpose\", its relationship to Documentation & Learning Center, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Page structure",
           "body": "Each module should provide an introduction, purpose, concepts, architecture, syntax or API references where approved, examples, security considerations, verification status and future work.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Page structure\", its relationship to Documentation & Learning Center, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Accuracy labels",
           "body": "Use consistent labels for Approved, Draft, Planned, Implemented and Tested. Explain the evidence behind implementation and testing claims.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Accuracy labels\", its relationship to Documentation & Learning Center, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Examples",
           "body": "Examples should be valid against the approved grammar. If execution is unavailable, label them illustrative and do not present output as a real interpreter result.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Examples\", its relationship to Documentation & Learning Center, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Learning pathways",
           "body": "Organize content from beginner foundations to specification, implementation architecture, security, tooling and ecosystem topics.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Learning pathways\", its relationship to Documentation & Learning Center, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Maintenance",
           "body": "Every normative page should identify its source specification and revision. Update cross-references when an approved decision changes.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Maintenance\", its relationship to Documentation & Learning Center, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain the Academy's role as the central technical learning reference.",
+        "Apply consistent page structure, accuracy labels and source traceability.",
+        "Write examples that are either verified or clearly marked illustrative."
+      ],
+      "prerequisites": "No prerequisite; this module supports contributors and technical writers.",
+      "studyFocus": "Every normative statement needs an approved source; every implementation claim needs repository evidence; every test claim needs a reproducible result."
     },
     {
       "id": "ecosystem-community",
@@ -974,36 +1254,49 @@
         {
           "title": "Ecosystem scope",
           "body": "The ecosystem includes language tooling, libraries, documentation, integrations, contributors and community resources. Only existing, verified projects should be presented as active products.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Ecosystem scope\", its relationship to Ecosystem & Community, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Contribution pathways",
           "body": "Contribution guidance should explain how to propose changes, report defects, review specifications and submit implementation work. Exact repository rules must match the project's actual governance.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Contribution pathways\", its relationship to Ecosystem & Community, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Project communication",
           "body": "Communicate status accurately and distinguish roadmap intentions from released capabilities.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Project communication\", its relationship to Ecosystem & Community, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Community resources",
           "body": "Link only to official, maintained channels and repositories. Do not invent community platforms or support commitments.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Community resources\", its relationship to Ecosystem & Community, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Compatibility and trust",
           "body": "Third-party packages and integrations should follow documented compatibility, provenance and security expectations.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Compatibility and trust\", its relationship to Ecosystem & Community, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Growth",
           "body": "An ecosystem roadmap should be tied to working tools, maintainers, documentation quality and sustainable release practices.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Growth\", its relationship to Ecosystem & Community, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Identify the components that make up a language ecosystem.",
+        "Explain contribution, compatibility, provenance and communication expectations.",
+        "Distinguish active, verified projects from roadmap intentions."
+      ],
+      "prerequisites": "Understand the project structure and implementation status conventions.",
+      "studyFocus": "Keep community and ecosystem claims grounded in real repositories, maintainers, releases and active channels."
     },
     {
       "id": "implementation-releases",
@@ -1018,36 +1311,49 @@
         {
           "title": "Implementation tracking",
           "body": "Track each feature against an approved requirement and architecture. Record repository location, implementation owner, dependencies and current state.",
-          "anchor": "section-1"
+          "anchor": "section-1",
+          "reviewQuestion": "Can you explain the purpose of \"Implementation tracking\", its relationship to Implementation & Release Management, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Release states",
           "body": "Use explicit states such as Draft, Approved, Planned, Implemented and Tested. Do not infer implementation from a design approval or testing from a successful build alone.",
-          "anchor": "section-2"
+          "anchor": "section-2",
+          "reviewQuestion": "Can you explain the purpose of \"Release states\", its relationship to Implementation & Release Management, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Verification evidence",
           "body": "For every tested feature, record test scope, commands, environment, version and results. Keep partial coverage visible.",
-          "anchor": "section-3"
+          "anchor": "section-3",
+          "reviewQuestion": "Can you explain the purpose of \"Verification evidence\", its relationship to Implementation & Release Management, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Versioning",
           "body": "The project must define versioning and compatibility policy before promising stable interfaces or backward compatibility.",
-          "anchor": "section-4"
+          "anchor": "section-4",
+          "reviewQuestion": "Can you explain the purpose of \"Versioning\", its relationship to Implementation & Release Management, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Release readiness",
           "body": "A release review should consider correctness, security, documentation, compatibility, packaging and known limitations according to an approved checklist.",
-          "anchor": "section-5"
+          "anchor": "section-5",
+          "reviewQuestion": "Can you explain the purpose of \"Release readiness\", its relationship to Implementation & Release Management, and what evidence is needed before describing it as implemented or tested?"
         },
         {
           "title": "Known implementation boundary",
           "body": "The available record does not establish a complete general-purpose WARIL compiler or runtime. The separate Math Engine v0.2-1 test evidence is limited to matrix/vector operations and must not be generalized.",
-          "anchor": "section-6"
+          "anchor": "section-6",
+          "reviewQuestion": "Can you explain the purpose of \"Known implementation boundary\", its relationship to Implementation & Release Management, and what evidence is needed before describing it as implemented or tested?"
         }
       ],
       "status": "Reference content populated; implementation status must be verified separately",
-      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification."
+      "contentNote": "This page documents recorded project decisions and clearly marks unspecified areas. Normative technical detail must be traced to the approved master specification.",
+      "learningObjectives": [
+        "Explain how approved requirements become implementation work and releases.",
+        "Track implementation and test evidence with scope, version and environment.",
+        "Apply release readiness and known-limitation reporting."
+      ],
+      "prerequisites": "Understand project architecture, testing and security status labels.",
+      "studyFocus": "A release state must be backed by concrete artifacts and test evidence; approvals alone do not establish a working release."
     }
   ],
   "contentRevision": "2026-12-20",
