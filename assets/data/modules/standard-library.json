@@ -1,0 +1,49 @@
+{
+  "id": "standard-library",
+  "introduction": "A reference structure for reusable capabilities, API conventions, module boundaries, error behavior and compatibility expectations.",
+  "learningObjectives": [
+    "Explain the role of a standard library in a programming language.",
+    "Identify what a complete API reference must document for each library capability.",
+    "Separate planned library APIs from source-backed and tested APIs."
+  ],
+  "prerequisites": "Understand the language's type, function and error-handling conventions.",
+  "studyFocus": "For every future library entry, document purpose, signature, types, errors, resource use, platform support and verification evidence.",
+  "sections": [
+    {
+      "title": "Purpose",
+      "body": "The standard library is the shared collection of language-provided capabilities. Its actual package inventory and API contracts must come from the approved library specification.",
+      "anchor": "section-1",
+      "reviewQuestion": "Can you explain the purpose of \"Purpose\", its relationship to Standard Library, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "API consistency",
+      "body": "Library APIs should follow the language's readable syntax, stable error model and documented type rules. Avoid publishing speculative function names or signatures.",
+      "anchor": "section-2",
+      "reviewQuestion": "Can you explain the purpose of \"API consistency\", its relationship to Standard Library, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Module boundaries",
+      "body": "Each library component should document its purpose, inputs, outputs, error behavior, resource requirements and supported platforms.",
+      "anchor": "section-3",
+      "reviewQuestion": "Can you explain the purpose of \"Module boundaries\", its relationship to Standard Library, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Security",
+      "body": "Library capabilities must respect least privilege and explicit host boundaries. Sensitive operations should not be exposed as unrestricted ambient authority.",
+      "anchor": "section-4",
+      "reviewQuestion": "Can you explain the purpose of \"Security\", its relationship to Standard Library, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Compatibility",
+      "body": "Versioning and compatibility guarantees need an explicit policy. Do not claim stability or backward compatibility until the project has approved and adopted such a policy.",
+      "anchor": "section-5",
+      "reviewQuestion": "Can you explain the purpose of \"Compatibility\", its relationship to Standard Library, and what evidence is needed before describing it as implemented or tested?"
+    },
+    {
+      "title": "Implementation catalogue",
+      "body": "List a library item as implemented only when its source and tests can be identified. A planned API belongs in a clearly marked planned section.",
+      "anchor": "section-6",
+      "reviewQuestion": "Can you explain the purpose of \"Implementation catalogue\", its relationship to Standard Library, and what evidence is needed before describing it as implemented or tested?"
+    }
+  ]
+}
