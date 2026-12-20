@@ -13,6 +13,8 @@
   const menuButton = $("#menu-toggle");
 
   let modules = [];
+  const moduleContentCache = new Map();
+  let searchRequestId = 0;
   let selectedResult = 0;
   let resultLinks = [];
 
@@ -45,6 +47,16 @@
 
   const linkTo = (item, hash = "") =>
     `module.html?id=${encodeURIComponent(item.id)}${hash ? "#" + encodeURIComponent(hash) : ""}`;
+
+  async function loadModuleContent(module) {
+    if (moduleContentCache.has(module.id)) return { ...module, ...moduleContentCache.get(module.id) };
+    const response = await fetch("assets/data/modules/" + encodeURIComponent(module.id) + ".json");
+    if (!response.ok) throw new Error("Could not load content for module " + module.number);
+    const content = await response.json();
+    if (content.id !== module.id || !Array.isArray(content.sections)) throw new Error("The content file for module " + module.number + " is invalid");
+    moduleContentCache.set(module.id, content);
+    return { ...module, ...content };
+  }
 
   const escapeText = value => String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -210,18 +222,26 @@
     return match ? "assets/images/learning/" + match[1] : "";
   }
 
-  function renderModule() {
+  async function renderModule() {
     if (!moduleRoot) return;
     const id = new URLSearchParams(location.search).get("id") || "introduction";
     const index = modules.findIndex(item => item.id === id);
-    const item = modules[index];
+    const metadata = modules[index];
 
-    if (!item) {
+    if (!metadata) {
       moduleRoot.innerHTML = '<section class="course-hero"><h1>Course not found</h1><p>Choose a course from the Academy catalogue.</p><a class="primary-button" href="index.html">Browse courses</a></section>';
       document.title = "Course not found | WARIL Academy";
       return;
     }
 
+    moduleRoot.innerHTML = '<p class="loading-text module-loading" role="status">Loading module content...</p>';
+    let item;
+    try {
+      item = await loadModuleContent(metadata);
+    } catch (error) {
+      moduleRoot.innerHTML = '<section class="course-hero"><h1>Content unavailable</h1><p>This module could not be loaded. Check your connection and try again.</p><a class="primary-button" href="index.html#module-directory">Browse courses</a></section>';
+      return;
+    }
     document.title = item.title + " | WARIL Academy";
     const fragment = document.createDocumentFragment();
 
@@ -341,77 +361,71 @@
     if (tocRoot) tocRoot.replaceChildren();
   }
 
-  function collectSearchEntries() {
-    return modules.flatMap(item => {
+  async function collectSearchEntries() {
+    const detailedModules = await Promise.all(modules.map(module => loadModuleContent(module)));
+    return detailedModules.flatMap(item => {
       const entries = [{
-        item,
-        title: item.title,
-        description: item.summary,
-        target: "",
-        type: "MODULE",
+        item, title: item.title, description: item.summary, target: "", type: "MODULE",
         searchable: [item.title, item.summary, item.introduction, item.group, item.label].join(" ")
       }];
-
       (item.sections || []).forEach((section, index) => {
         entries.push({
-          item,
-          title: section.title,
-          description: section.body,
-          target: section.anchor || "section-" + (index + 1),
-          type: "TOPIC",
+          item, title: section.title, description: section.body,
+          target: section.anchor || "section-" + (index + 1), type: "LESSON",
           searchable: [section.title, section.body, item.title, item.group].join(" ")
         });
       });
-
       return entries;
     });
   }
 
-  function renderSearch(query) {
+  async function renderSearch(query) {
     if (!searchResults) return;
-
+    const requestId = ++searchRequestId;
     const term = query.trim().toLowerCase();
-    const entries = collectSearchEntries();
-    const matches = (term
-      ? entries.filter(entry => entry.searchable.toLowerCase().includes(term))
-      : modules.map(item => ({
-          item,
-          title: item.title,
-          description: item.summary,
-          target: "",
-          type: "MODULE"
-        }))
-    ).slice(0, 15);
-
     searchResults.replaceChildren();
-
+    if (term) {
+      const loading = document.createElement("p");
+      loading.textContent = "Searching course and lesson content...";
+      searchResults.append(loading);
+    }
+    let entries;
+    if (term) {
+      try { entries = await collectSearchEntries(); }
+      catch (error) {
+        if (requestId !== searchRequestId) return;
+        searchResults.textContent = "Search content could not be loaded. Please try again.";
+        return;
+      }
+    } else {
+      entries = modules.map(item => ({ item, title: item.title, description: item.summary, target: "", type: "MODULE" }));
+    }
+    if (requestId !== searchRequestId) return;
+    const matches = (term ? entries.filter(entry => entry.searchable.toLowerCase().includes(term)) : entries).slice(0, 15);
+    searchResults.replaceChildren();
     if (!matches.length) {
       const empty = document.createElement("p");
-      empty.textContent = "No matching modules or topics. Try another search term.";
+      empty.textContent = "No matching modules or lessons. Try another search term.";
       searchResults.append(empty);
     } else {
       matches.forEach(entry => {
         const a = document.createElement("a");
         a.className = "search-result";
         a.href = linkTo(entry.item, entry.target);
-
         const copy = document.createElement("span");
         copy.textContent = entry.item.number + "  " + entry.title;
-
         const label = document.createElement("small");
         label.textContent = entry.type + " · " + entry.item.shortTitle;
-
         a.append(copy, label);
         searchResults.append(a);
       });
     }
-
     resultLinks = $$(".search-result", searchResults);
     selectedResult = 0;
     updateSelected();
   }
 
-  function updateSelected() {
+    function updateSelected() {
     resultLinks.forEach((a, i) => {
       a.classList.toggle("selected", i === selectedResult);
       if (i === selectedResult) a.setAttribute("aria-current", "true");
@@ -583,7 +597,7 @@
       const currentId = new URLSearchParams(location.search).get("id") || "";
       renderNavigation(currentId);
       renderDirectory();
-      renderModule();
+      await renderModule();
 
       const count = $(".module-count");
       if (count) count.textContent = modules.length + " MODULES";
